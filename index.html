@@ -570,6 +570,42 @@
     #radio .r-text{font-size:10px}
     .yuxing-profile{display:none}
   }
+
+  /* ===== 手机端触控布局重整：放大方向盘、分区排布避免遮挡（置于末尾优先生效） ===== */
+  /* 横屏手机（矮屏） */
+  @media(max-height:560px){
+    #steerWheel{width:clamp(140px,40vh,162px);height:clamp(140px,40vh,162px)}
+    #touch{align-items:flex-end;padding:6px calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+    #touch .grp{gap:10px}
+    .tbtn{width:60px;height:60px;font-size:21px}
+    .tbtn.boost{width:60px;height:60px;font-size:21px;align-self:flex-end}
+    #hud-speed{bottom:calc(182px + env(safe-area-inset-bottom));min-width:104px;padding:6px 10px 7px}
+    #hud-speed .num{font-size:28px}
+    .hud-btn{width:36px;height:36px;font-size:15px;bottom:calc(90px + env(safe-area-inset-bottom))}
+    #musicBtn{right:calc(96px + env(safe-area-inset-right))}
+    #pauseBtn{right:calc(54px + env(safe-area-inset-right))}
+    #muteBtn{right:calc(12px + env(safe-area-inset-right))}
+    #radio{left:calc(124px + env(safe-area-inset-left));width:min(320px,42vw)}
+    #hud-progress{width:36vw}
+    #ipHud{top:calc(96px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+  }
+  /* 竖屏手机 */
+  @media(max-width:700px) and (min-height:561px){
+    #steerWheel{width:168px;height:168px}
+    #touch{align-items:flex-end;padding:12px calc(14px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+    #touch .grp{gap:12px}
+    .tbtn{width:66px;height:66px;font-size:23px}
+    .tbtn.boost{width:66px;height:66px;font-size:23px;align-self:flex-end}
+    #hud-speed{bottom:calc(198px + env(safe-area-inset-bottom));min-width:104px;padding:8px 10px 9px}
+    #hud-speed .num{font-size:30px}
+    .hud-btn{width:38px;height:38px;font-size:16px;bottom:calc(108px + env(safe-area-inset-bottom))}
+    #musicBtn{right:calc(100px + env(safe-area-inset-right))}
+    #pauseBtn{right:calc(56px + env(safe-area-inset-right))}
+    #muteBtn{right:calc(12px + env(safe-area-inset-right))}
+    #hud-progress{top:calc(148px + env(safe-area-inset-top));width:calc(100vw - 24px);padding:7px 10px}
+    #radio{top:calc(206px + env(safe-area-inset-top));width:calc(100vw - 24px)}
+    #ipHud{top:calc(52px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));width:178px}
+  }
 </style>
 </head>
 <body>
@@ -7218,7 +7254,7 @@ function renderTrackRadar() {
   /* 雷达始终排在成绩/对话卡片下方，避免名次行数变多或弹广播时遮挡地图卡片 */
   const rx = width - rw - (small ? 10 : 18);
   let clearBottom = 0;
-  for (const id of ['hud-info', 'radio']) {
+  for (const id of ['hud-info', 'radio', 'ipHud', 'hud-progress', 'hud-theme']) {
     const el = document.getElementById(id);
     if (!el) continue;
     const r = el.getBoundingClientRect();
