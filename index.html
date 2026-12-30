@@ -640,26 +640,24 @@
   </div>
 
   <div class="section">
-    <h2 class="fold-head" id="audioFoldHead"><span>环境与音乐</span><span class="fh-summary" id="audioFoldSummary"></span><span class="fh-arrow">▾</span></h2>
+    <h2>环境与音乐</h2>
     <div class="seg-row"><span class="seg-label">天气</span><div class="seg-pills" id="wxList"></div></div>
-    <div class="fold-body" id="audioFoldBody">
-      <div class="seg-row"><span class="seg-label">音源</span><div class="seg-pills" id="bgmSourceList"></div></div>
-      <div class="seg-row" id="bgmSynthRow"><span class="seg-label">BGM</span><div class="seg-pills" id="bgmList"></div></div>
-      <div id="onlineBgmBar" style="display:none"><span class="dot-live" id="onlineBgmDot"></span><span id="onlineBgmTitle">准备加载在线音乐</span><button id="onlinePrevBtn" title="上一首">⏮</button><button id="onlineNextBtn" title="下一首">⏭</button><a id="onlineBgmLink" href="#" target="_blank" rel="noopener">来源↗</a></div>
-      <div id="localBgmBar" style="display:none">
-        <div class="lb-row"><select id="localTrackSel"></select><button id="localDelBtn" title="从曲库删除当前歌曲">🗑 删除</button></div>
-      </div>
-      <div class="seg-row"><span class="seg-label">曲库</span><div class="seg-pills" style="flex:1">
-        <button class="tool-btn" id="importAudioBtn" style="flex:1">📂 导入本地音乐（MP3 / WAV / FLAC）</button>
-        <input type="file" id="audioFileInput" accept="audio/*" multiple style="display:none">
-      </div></div>
-      <div class="vol-row"><span class="seg-label">音乐</span><input type="range" id="musicVolRange" min="0" max="100" value="65"><span class="vol-val" id="musicVolVal">65%</span></div>
-      <div class="vol-row"><span class="seg-label">音效</span><input type="range" id="sfxVolRange" min="0" max="100" value="85"><span class="vol-val" id="sfxVolVal">85%</span></div>
+    <div class="seg-row"><span class="seg-label">音源</span><div class="seg-pills" id="bgmSourceList"></div></div>
+    <div class="seg-row" id="bgmSynthRow"><span class="seg-label">BGM</span><div class="seg-pills" id="bgmList"></div></div>
+    <div id="onlineBgmBar" style="display:none"><span class="dot-live" id="onlineBgmDot"></span><span id="onlineBgmTitle">准备加载在线音乐</span><button id="onlinePrevBtn" title="上一首">⏮</button><button id="onlineNextBtn" title="下一首">⏭</button><a id="onlineBgmLink" href="#" target="_blank" rel="noopener">来源↗</a></div>
+    <div id="localBgmBar" style="display:none">
+      <div class="lb-row"><select id="localTrackSel"></select><button id="localDelBtn" title="从曲库删除当前歌曲">🗑 删除</button></div>
     </div>
+    <div class="seg-row"><span class="seg-label">曲库</span><div class="seg-pills" style="flex:1">
+      <button class="tool-btn" id="importAudioBtn" style="flex:1">📂 导入本地音乐（MP3 / WAV / FLAC）</button>
+      <input type="file" id="audioFileInput" accept="audio/*" multiple style="display:none">
+    </div></div>
+    <div class="vol-row"><span class="seg-label">音乐</span><input type="range" id="musicVolRange" min="0" max="100" value="65"><span class="vol-val" id="musicVolVal">65%</span></div>
+    <div class="vol-row"><span class="seg-label">音效</span><input type="range" id="sfxVolRange" min="0" max="100" value="85"><span class="vol-val" id="sfxVolVal">85%</span></div>
   </div>
 
   <div class="section">
-    <h2 class="fold-head" id="ctrlFoldHead"><span>操控与画质</span><span class="fh-summary" id="ctrlFoldSummary"></span><span class="fh-arrow">▾</span></h2>
+    <h2 class="fold-head" id="ctrlFoldHead"><span>高级设置（操控与画质）</span><span class="fh-summary" id="ctrlFoldSummary"></span><span class="fh-arrow">▾</span></h2>
     <div class="fold-body" id="ctrlFoldBody">
       <div class="seg-row"><span class="seg-label">画质</span><div class="seg-pills" id="qualityList"></div></div>
       <div class="seg-row"><span class="seg-label">转向</span><div class="seg-pills" id="sensList"></div></div>
@@ -5489,7 +5487,7 @@ function update(dt) {
       sfx('jump');
     }
   }
-  topSpeedReached = Math.max(topSpeedReached, speed / maxSpeed * activeVehicle().topSpeed);
+  topSpeedReached = Math.max(topSpeedReached, speed / maxSpeed * activeVehicle().topSpeed * SPEED_SCALE);
 
   /* 车身侧倾与转向偏航：车身姿态跟随转向角与横向速度，随抓地回正 */
   const visualSteer = clamp(steerAxis + latVel * 0.09, -1.25, 1.25);
@@ -5876,7 +5874,7 @@ function showCombo() {
 
 function updateHUD(speedPercent, phaseName) {
   const car = activeVehicle();
-  const kmh = Math.round(speedPercent * car.topSpeed);
+  const kmh = Math.round(speedPercent * car.topSpeed * SPEED_SCALE);
   elSpeed.textContent = kmh;
   elBar.style.width = (clamp(speedPercent, 0, 1) * 100).toFixed(0) + '%';
   const isEndless = gameMode === 'endless';
@@ -6356,8 +6354,35 @@ const ONLINE_LIBRARY = {
     track163('1970507758', 'NEON BLADE · Kevin Keat Remix（竞速混音）'),
     { title: 'Cipher · Kevin MacLeod（CC BY 4.0）',
       srcs: ['https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3'],
-      page: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844', tag: 'incompetech · CC BY' }
+      page: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844', tag: 'incompetech · CC BY' },
+    track163('36308916', 'Monody · TheFatRat'),
+    track163('515540639', 'Oblivion · TheFatRat'),
+    track163('3474287319', 'Alone - in Unity · Alan Walker'),
+    track163('32431822', 'Vision · Elektronomia'),
+    track163('1901725916', 'Collide · Elektronomia'),
+    track163('2628531660', 'Sky High · Elektronomia'),
+    track163('1296497080', 'Heroes Tonight · Janji'),
+    track163('1500511726', 'Shadows · Janji'),
+    track163('546963513', 'Dawn · Janji'),
+    track163('1807794', 'Enchanted · Owl City'),
+    track163('3406918', 'Titanium · David Guetta'),
+    track163('26366307', 'Play Hard · David Guetta'),
+    track163('1832581073', 'Demons · Imagine Dragons'),
+    track163('1858866362', 'Believer · Imagine Dragons'),
+    track163('5043882', 'Apologize · Timbaland'),
+    track163('3474746153', 'Lean · OneRepublic')
   ] }
+};
+/* 合并所有曲目为一个 30+ 首的大曲库，随机播放、播完自动切下一曲 */
+ONLINE_LIBRARY.mix = {
+  name: '随机金曲库',
+  tracks: [].concat(
+    ONLINE_LIBRARY.dynamic.tracks,
+    ONLINE_LIBRARY.palace.tracks,
+    ONLINE_LIBRARY.radish.tracks,
+    ONLINE_LIBRARY.gourd.tracks,
+    ONLINE_LIBRARY.sheep.tracks
+  )
 };
 
 const onlineAudio = new Audio();
@@ -6368,7 +6393,23 @@ let onlinePoolKey = '', onlineTrackIdx = 0, onlineSrcIdx = 0, onlineLoadedSrc = 
 let onlineFallbackActive = false, onlineErrCount = 0, onlineIsPlaying = false, onlineLoading = false;
 let onlineLastSwitchAt = 0, onlineStallTimer = 0;
 const onlinePoolSavedIdx = {};
+const onlineFailedSrcs = {};
 let lastOnlineBarText = '';
+/* 随机挑选一首，默认跳过刚播过的与已确认失效的链接 */
+function pickOnlineTrackIdx(pool, excludeIdx) {
+  const n = pool && pool.tracks ? pool.tracks.length : 0;
+  if (n <= 1) return 0;
+  const good = [], all = [];
+  for (let i = 0; i < n; i++) {
+    if (i === excludeIdx) continue;
+    all.push(i);
+    const tr = pool.tracks[i];
+    const src = tr && tr.srcs && tr.srcs[0];
+    if (!src || !onlineFailedSrcs[src]) good.push(i);
+  }
+  const arr = good.length ? good : all;
+  return arr[Math.floor(Math.random() * arr.length)];
+}
 
 const elOnlineBar = document.getElementById('onlineBgmBar');
 const elOnlineTitle = document.getElementById('onlineBgmTitle');
@@ -6378,11 +6419,10 @@ const bgmSynthRowEl = document.getElementById('bgmSynthRow');
 
 function currentOnlinePoolKey() {
   if (bgmSource === 'local') return '__local';
-  const ip = currentIP();
-  return ip ? ip : 'dynamic';
+  return 'mix';
 }
 function currentOnlineTrack() {
-  const p = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.dynamic;
+  const p = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.mix;
   if (!p || !p.tracks || !p.tracks.length) return null;
   const idx = isFinite(onlineTrackIdx) ? (((onlineTrackIdx % p.tracks.length) + p.tracks.length) % p.tracks.length) : 0;
   return p.tracks[idx] || null;
@@ -6397,7 +6437,7 @@ function syncBgmSourceUI() {
   });
 }
 [
-  { key: 'online', name: '🌐 在线OST' }, { key: 'local', name: '💾 本地曲库' }, { key: 'synth', name: '🎹 内置合成' }
+  { key: 'online', name: '🌐 在线音乐' }, { key: 'local', name: '💾 本地曲库' }, { key: 'synth', name: '🎹 内置合成' }
 ].forEach(o => {
   const el = document.createElement('div');
   el.className = 'seg-pill' + (bgmSource === o.key ? ' sel' : '');
@@ -6415,7 +6455,7 @@ function syncBgmSourceUI() {
 syncBgmSourceUI();
 
 function loadOnlineTrack(forcePlay) {
-  const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.dynamic;
+  const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.mix;
   if (!pool.tracks.length) {
     onlineTrackIdx = 0;
     onlineLoadedSrc = '';
@@ -6424,7 +6464,7 @@ function loadOnlineTrack(forcePlay) {
     refreshOnlineBar('曲库为空 · 请点「📂 导入本地音乐」');
     return;
   }
-  onlineTrackIdx = isFinite(onlineTrackIdx) ? (((onlineTrackIdx % pool.tracks.length) + pool.tracks.length) % pool.tracks.length) : 0;
+  onlineTrackIdx = isFinite(onlineTrackIdx) ? (((onlineTrackIdx % pool.tracks.length) + pool.tracks.length) % pool.tracks.length) : pickOnlineTrackIdx(pool, -1);
   onlinePoolSavedIdx[onlinePoolKey] = onlineTrackIdx;
   const tr = currentOnlineTrack();
   onlineSrcIdx = 0;
@@ -6454,15 +6494,15 @@ function tryPlayOnline() {
 }
 function switchOnlineTrack(step, announce) {
   if (bgmSource === 'synth') return;
-  const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.dynamic;
+  const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.mix;
   if (!pool.tracks.length) {
     onlineTrackIdx = 0;
     try { onlineAudio.pause(); } catch (e) {}
     refreshOnlineBar('曲库为空 · 请点「📂 导入本地音乐」');
     return;
   }
-  const curIdx = isFinite(onlineTrackIdx) ? onlineTrackIdx : 0;
-  onlineTrackIdx = ((curIdx + step) % pool.tracks.length + pool.tracks.length) % pool.tracks.length;
+  const curIdx = isFinite(onlineTrackIdx) ? (((onlineTrackIdx % pool.tracks.length) + pool.tracks.length) % pool.tracks.length) : -1;
+  onlineTrackIdx = pickOnlineTrackIdx(pool, curIdx);
   onlineErrCount = 0; onlineFallbackActive = false;
   loadOnlineTrack(true);
   const tr = currentOnlineTrack();
@@ -6472,6 +6512,7 @@ function switchOnlineTrack(step, announce) {
 function handleOnlineError() {
   if (bgmSource === 'synth') return;
   if (onlinePoolKey === '__local') {
+    if (onlineLoadedSrc) onlineFailedSrcs[onlineLoadedSrc] = true;
     if (localTracks.length > 1) switchOnlineTrack(1, false);
     else { try { onlineAudio.pause(); } catch (e) {} refreshOnlineBar('该音频无法播放，请换一首'); }
     return;
@@ -6490,8 +6531,9 @@ function handleOnlineError() {
     if (musicEnabled && !muted && state !== 'paused') tryPlayOnline();
     return;
   }
+  if (onlineLoadedSrc) onlineFailedSrcs[onlineLoadedSrc] = true;
   onlineErrCount++;
-  if (onlineErrCount >= 4) {
+  if (onlineErrCount >= 6) {
     onlineFallbackActive = true;
     try { onlineAudio.pause(); } catch (e) {}
     refreshOnlineBar('网络不可用 · 已启用内置配乐');
@@ -6520,7 +6562,7 @@ document.getElementById('onlinePrevBtn').addEventListener('click', () => switchO
 
 function refreshOnlineBar(forceText) {
   if (!elOnlineTitle) return;
-  const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.dynamic;
+  const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.mix;
   const tr = currentOnlineTrack();
   if (!tr) {
     const emptyMsg = forceText || (onlinePoolKey === '__local' ? '尚未导入音乐 · 点击「📂 导入本地音乐」' : '暂无可用曲目');
@@ -6552,7 +6594,7 @@ function updateOnlineBgmFrame() {
   const wantPool = currentOnlinePoolKey();
   if (wantPool !== onlinePoolKey) {
     onlinePoolKey = wantPool;
-    onlineTrackIdx = onlinePoolSavedIdx[wantPool] || 0;
+    onlineTrackIdx = pickOnlineTrackIdx(ONLINE_LIBRARY[wantPool] || ONLINE_LIBRARY.mix, -1);
     onlineErrCount = 0; onlineFallbackActive = false;
     loadOnlineTrack(state !== 'paused');
     const bannerTr = currentOnlineTrack();
@@ -7029,32 +7071,21 @@ function reportRuntimeIssue(err) {
   }
 }
 /* 首页高级设置折叠控制（默认收起，记忆用户选择） */
-let audioFoldOpen = storeGet('racing_fold_audio') === '1';
 let ctrlFoldOpen = storeGet('racing_fold_ctrl') === '1';
 function refreshFoldSummaries() {
-  const wxNames = { auto: '自动天气', clear: '晴朗', rain: '降雨', storm: '雷暴', fog: '浓雾' };
-  const srcNames = { online: '在线OST', local: '本地曲库', synth: '内置音乐' };
   const qNames = { auto: '自动画质', low: '流畅画质', high: '极致画质' };
   const sNames = { '0.8': '稳健转向', '1': '标准转向', '1.25': '灵敏转向' };
-  const elA = document.getElementById('audioFoldSummary');
-  if (elA) elA.textContent = (wxNames[weatherMode] || '自动天气') + ' · ' + (srcNames[bgmSource] || '') + (bgmSource === 'online' || bgmSource === 'local' ? '' : '');
   const elC = document.getElementById('ctrlFoldSummary');
   if (elC) elC.textContent = (qNames[qualityMode] || '自动画质') + ' · ' + (sNames[String(steerSens)] || '标准转向') + (rivalsEnabled ? ' · 对手开' : '');
 }
 function applyFoldState() {
-  const ab = document.getElementById('audioFoldBody'), ah = document.getElementById('audioFoldHead');
+  /* 环境与音乐常驻展开不参与折叠；高级设置折叠只控制「操控与画质」 */
   const cb = document.getElementById('ctrlFoldBody'), ch = document.getElementById('ctrlFoldHead');
-  if (ab && ah) { ab.classList.toggle('fold-hidden', !audioFoldOpen); ah.classList.toggle('open', audioFoldOpen); }
   if (cb && ch) { cb.classList.toggle('fold-hidden', !ctrlFoldOpen); ch.classList.toggle('open', ctrlFoldOpen); }
   const allBtn = document.getElementById('foldAllBtn');
-  if (allBtn) allBtn.textContent = (audioFoldOpen || ctrlFoldOpen) ? '收起高级设置 ▾' : '展开高级设置 ▸';
+  if (allBtn) allBtn.textContent = ctrlFoldOpen ? '收起高级设置 ▾' : '展开高级设置 ▸';
   refreshFoldSummaries();
 }
-document.getElementById('audioFoldHead').addEventListener('click', () => {
-  audioFoldOpen = !audioFoldOpen;
-  storeSet('racing_fold_audio', audioFoldOpen ? '1' : '0');
-  applyFoldState();
-});
 document.getElementById('ctrlFoldHead').addEventListener('click', () => {
   ctrlFoldOpen = !ctrlFoldOpen;
   storeSet('racing_fold_ctrl', ctrlFoldOpen ? '1' : '0');
@@ -7062,15 +7093,11 @@ document.getElementById('ctrlFoldHead').addEventListener('click', () => {
 });
 document.getElementById('foldAllBtn').addEventListener('click', (e) => {
   e.stopPropagation();
-  const nextOpen = !(audioFoldOpen && ctrlFoldOpen);
-  audioFoldOpen = nextOpen; ctrlFoldOpen = nextOpen;
-  storeSet('racing_fold_audio', audioFoldOpen ? '1' : '0');
+  ctrlFoldOpen = !ctrlFoldOpen;
   storeSet('racing_fold_ctrl', ctrlFoldOpen ? '1' : '0');
   applyFoldState();
 });
-/* 展开面板内切换设置或拖动滑条时实时刷新摘要 */
-document.getElementById('audioFoldBody').addEventListener('click', () => setTimeout(refreshFoldSummaries, 0));
-document.getElementById('audioFoldBody').addEventListener('input', () => setTimeout(refreshFoldSummaries, 0));
+/* 展开面板内切换设置时实时刷新摘要 */
 document.getElementById('ctrlFoldBody').addEventListener('click', () => setTimeout(refreshFoldSummaries, 0));
 document.getElementById('wxList').addEventListener('click', () => setTimeout(refreshFoldSummaries, 0));
 applyFoldState();
@@ -7636,9 +7663,11 @@ BGM_OPTIONS.forEach(o => {
 function activeVehicle() {
   return gameMode === 'moto' ? (MOTO_BIKES[currentBikeIndex] || MOTO_BIKES[0]) : CARS[currentCarIndex];
 }
+/* 全局速度系数：整体放慢约三成，车辆间相对差异与gameplay节奏保持不变 */
+const SPEED_SCALE = 0.70;
 function applyCarStats() {
   const car = activeVehicle();
-  const base = SEG_LEN * 45;
+  const base = SEG_LEN * 45 * SPEED_SCALE;
   maxSpeed     = base * (car.topSpeed / 262);
   accelRate    = maxSpeed / 6 * car.accel;
   brakeRate    = -maxSpeed;
