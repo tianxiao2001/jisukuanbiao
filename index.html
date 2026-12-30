@@ -116,8 +116,30 @@
     transition:background .1s,transform .1s}
   .tbtn:active,.tbtn.on{background:rgba(67,233,123,.45);transform:scale(.93)}
 
+  /* 触屏方向盘：转动盘面精细控制转向，松手自动回正 */
+  #steerWheel{position:relative;pointer-events:auto;touch-action:none;user-select:none;
+    -webkit-user-select:none;width:134px;height:134px;border-radius:50%;flex:0 0 auto;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+  #steerWheel .wheel-rotor{position:absolute;inset:0;border-radius:50%;will-change:transform}
+  #steerWheel .wheel-rotor.returning{transition:transform .22s cubic-bezier(.2,.9,.3,1)}
+  #steerWheel .wheel-rim{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle,transparent 54%,rgba(9,13,24,.92) 55%,rgba(42,50,70,.95) 70%,rgba(8,11,20,.97) 84%,rgba(96,108,132,.88) 96%,rgba(12,16,28,.94) 100%);
+    border:2px solid rgba(255,255,255,.26);
+    box-shadow:inset 0 0 0 4px rgba(0,0,0,.45),inset 0 3px 8px rgba(255,255,255,.14),0 0 20px rgba(56,217,255,.22)}
+  #steerWheel .wheel-spoke{position:absolute;left:50%;top:50%;height:10px;margin-top:-5px;transform-origin:0 50%;
+    background:linear-gradient(180deg,#5a6780,#1b2233 55%,#101521);border:1px solid rgba(255,255,255,.16);border-radius:5px}
+  #steerWheel .sp-l{width:34%;transform:rotate(180deg)}
+  #steerWheel .sp-r{width:34%}
+  #steerWheel .sp-b{width:30%;transform:rotate(90deg)}
+  #steerWheel .wheel-hub{position:absolute;left:50%;top:50%;width:36%;height:36%;transform:translate(-50%,-50%);
+    border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b4a63,#0f172a 72%);
+    border:2px solid rgba(103,232,249,.6);box-shadow:0 0 14px rgba(56,217,255,.35),inset 0 2px 6px rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;color:#67e8f9;font-size:19px;font-weight:900}
+  #steerWheel .wheel-topmark{position:absolute;left:50%;top:4px;width:6px;height:13px;transform:translateX(-50%);
+    border-radius:3px;background:linear-gradient(180deg,#67e8f9,#38bdf8);box-shadow:0 0 8px rgba(103,232,249,.9)}
+
   @media(max-width:700px){
-    #hud-speed{left:12px;bottom:110px;min-width:106px}
+    #hud-speed{left:12px;bottom:154px;min-width:106px}
     #hud-speed .num{font-size:32px}
     #hud-info{right:12px;top:12px;font-size:12px}
     #hud-theme{left:12px;top:12px;font-size:12px}
@@ -273,7 +295,7 @@
   #ovRank .rank-badge{min-width:34px;height:34px;font-size:21px;border-radius:10px;margin-left:0}
 
   @media(max-width:700px){
-    #hud-speed{left:12px;bottom:112px;min-width:118px;padding:9px 12px 10px}
+    #hud-speed{left:12px;bottom:160px;min-width:118px;padding:9px 12px 10px}
     #hud-speed .num{font-size:34px}
     #hud-info{right:12px;top:12px;font-size:11px;min-width:108px}
     #hud-info b{font-size:16px}
@@ -308,7 +330,7 @@
   }
   @media(max-width:700px){
     #touch{padding:12px calc(14px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
-    #hud-speed{left:calc(12px + env(safe-area-inset-left));bottom:calc(104px + env(safe-area-inset-bottom))}
+    #hud-speed{left:calc(12px + env(safe-area-inset-left));bottom:calc(160px + env(safe-area-inset-bottom))}
     #hud-info{right:calc(12px + env(safe-area-inset-right))}
     #hud-theme{left:calc(12px + env(safe-area-inset-left))}
     .hud-btn{bottom:calc(108px + env(safe-area-inset-bottom))}
@@ -376,7 +398,8 @@
     #hud-progress{top:10px;width:42vw;padding:6px 10px 5px}
     #hud-info{top:10px;right:calc(10px + env(safe-area-inset-right));padding:6px 10px;line-height:1.5;font-size:10px;min-width:96px}
     #hud-info b{font-size:14px}
-    #hud-speed{left:calc(10px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom));min-width:104px;padding:6px 10px 7px}
+    #hud-speed{left:calc(10px + env(safe-area-inset-left));bottom:calc(132px + env(safe-area-inset-bottom));min-width:104px;padding:6px 10px 7px}
+    #steerWheel{width:112px;height:112px}
     #hud-speed .num{font-size:28px}
     #hud-speed .bar{margin-top:5px}
     #hud-speed .nitro{margin-top:5px}
@@ -449,9 +472,6 @@
   #game{touch-action:none}
   .tbtn{user-select:none;-webkit-user-select:none;transition:transform .08s,background .1s,box-shadow .1s}
   .tbtn.on{transform:scale(.94)!important}
-  #steerStick{display:none;position:fixed;width:86px;height:86px;border-radius:50%;border:2px solid rgba(103,232,249,.65);
-    background:rgba(8,20,40,.22);z-index:18;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 0 20px rgba(34,211,238,.18)}
-  #steerStick i{position:absolute;left:50%;top:50%;width:30px;height:30px;border-radius:50%;background:rgba(103,232,249,.85);box-shadow:0 0 14px rgba(103,232,249,.6)}
   #ipHud{display:none;position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(56px + env(safe-area-inset-top));z-index:12;
     width:196px;padding:7px 10px;border-radius:11px;background:rgba(8,13,28,.66);backdrop-filter:blur(8px);
     border:1px solid rgba(255,255,255,.16);color:#fff;font-size:11px;pointer-events:none;text-align:left}
@@ -592,12 +612,16 @@
 
 <div id="errToast"></div>
 <button id="motoWheelieBtn" type="button">🏍 翘头<small>点按冲刺</small></button>
-<div id="steerStick"><i></i></div>
-
 <div id="touch">
-  <div class="grp">
-    <div class="tbtn" data-k="left">◀</div>
-    <div class="tbtn" data-k="right">▶</div>
+  <div class="wheel-wrap" id="steerWheel" aria-label="方向盘">
+    <div class="wheel-rotor" id="wheelRotor">
+      <div class="wheel-rim"></div>
+      <div class="wheel-spoke sp-l"></div>
+      <div class="wheel-spoke sp-r"></div>
+      <div class="wheel-spoke sp-b"></div>
+      <div class="wheel-hub"><span>🏁</span></div>
+      <div class="wheel-topmark"></div>
+    </div>
   </div>
   <div class="grp">
     <div class="tbtn boost" data-k="boost">⚡</div>
@@ -755,6 +779,8 @@ function hash(n) {
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d', { alpha: false });
 let width = 0, height = 0, DPR = 1;
+/* 透视投影参数：竖屏手机下避免路面被纵向拉长成俯视效果 */
+let horizonY = 0, projHalfW = 0, projHalfH = 0;
 
 const isTouch = /[?&]touch=1/.test(location.search) ||
   ('ontouchstart' in window) || navigator.maxTouchPoints > 0 ||
@@ -770,6 +796,16 @@ function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, isTouch ? 1.5 : 2);
   width  = canvas.clientWidth  || window.innerWidth;
   height = canvas.clientHeight || window.innerHeight;
+  /* 竖屏手机：缩短路面纵向拉伸、加宽横向视野，呈现更贴近车尾的追尾视角而非俯视 */
+  if (height > width * 1.15) {
+    horizonY = Math.round(height * 0.58);
+    projHalfH = height - horizonY;
+    projHalfW = Math.max(width / 2, Math.min(height * 0.42, width * 1.0));
+  } else {
+    horizonY = height / 2;
+    projHalfH = height / 2;
+    projHalfW = width / 2;
+  }
   canvas.width  = Math.round(width  * DPR);
   canvas.height = Math.round(height * DPR);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1930,9 +1966,9 @@ const CARS = [
 ];
 
 const DIFFICULTIES = [
-  { key: 'easy',   name: '轻松', desc: '无静态障碍 · 惬意车流穿梭 · 容错高', traffic: 14, obstacles: 0, npcMin: 0.40, npcMax: 0.60, regen: 0.009, drain: 0.36, bonusBase: 170 },
-  { key: 'normal', name: '标准', desc: '无静态障碍 · 热闹车流 · 超车正当时', traffic: 24, obstacles: 0, npcMin: 0.46, npcMax: 0.70, regen: 0.006, drain: 0.44, bonusBase: 165 },
-  { key: 'hard',   name: '极限', desc: '无静态障碍 · 密集车流 · 极限走线',   traffic: 34, obstacles: 0, npcMin: 0.50, npcMax: 0.78, regen: 0.004, drain: 0.52, bonusBase: 140 }
+  { key: 'easy',   name: '轻松', desc: '无静态障碍 · 惬意车流穿梭 · 容错高', traffic: 8,  obstacles: 0, npcMin: 0.40, npcMax: 0.60, regen: 0.009, drain: 0.36, bonusBase: 170 },
+  { key: 'normal', name: '标准', desc: '无静态障碍 · 适中车流 · 超车正当时', traffic: 12, obstacles: 0, npcMin: 0.46, npcMax: 0.70, regen: 0.006, drain: 0.44, bonusBase: 165 },
+  { key: 'hard',   name: '极限', desc: '无静态障碍 · 较多车流 · 极限走线',   traffic: 16, obstacles: 0, npcMin: 0.50, npcMax: 0.78, regen: 0.004, drain: 0.52, bonusBase: 140 }
 ];
 
 /* ---- 品牌车型专属后视建模（经离屏缓存绘制一次） ---- */
@@ -2426,11 +2462,25 @@ function drawCarRaw(c, x, y, w, h, color, tilt, opt) {
   rrect(c, x + w * 0.255, y + h * 0.872, w * 0.07, h * 0.026, r * 0.4); c.fill();
   rrect(c, x + w * 0.675, y + h * 0.872, w * 0.07, h * 0.026, r * 0.4); c.fill();
 
-  /* 车牌 */
-  c.fillStyle = '#eef2f7';
-  rrect(c, x + w * 0.425, y + h * 0.665, w * 0.15, h * 0.055, r * 0.25); c.fill();
-  c.fillStyle = '#2b3442';
-  c.fillRect(x + w * 0.445, y + h * 0.686, w * 0.11, h * 0.012);
+  /* 车牌 / 王雨星签名款专属签名铭牌 */
+  if (style === 4) {
+    c.save();
+    c.fillStyle = '#0b1122';
+    rrect(c, x + w * 0.24, y + h * 0.638, w * 0.52, h * 0.084, r * 0.3); c.fill();
+    c.strokeStyle = 'rgba(253,224,71,.85)'; c.lineWidth = Math.max(1, w * 0.004);
+    rrect(c, x + w * 0.24, y + h * 0.638, w * 0.52, h * 0.084, r * 0.3); c.stroke();
+    c.fillStyle = '#fde047';
+    c.font = 'italic 800 ' + Math.round(w * 0.062) + 'px "Segoe Script","Brush Script MT",Georgia,serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('W.Yu.Xing', x + w * 0.47, y + h * 0.681);
+    starPath(c, x + w * 0.71, y + h * 0.679, w * 0.024, 0.44); c.fill();
+    c.restore();
+  } else {
+    c.fillStyle = '#eef2f7';
+    rrect(c, x + w * 0.425, y + h * 0.665, w * 0.15, h * 0.055, r * 0.25); c.fill();
+    c.fillStyle = '#2b3442';
+    c.fillRect(x + w * 0.445, y + h * 0.686, w * 0.11, h * 0.012);
+  }
 
   /* 尾箱赛车条纹 */
   if (stripe) {
@@ -2564,6 +2614,7 @@ let entities = [];
 let particles = [];
 let shake = 0;
 let playerInvuln = 0;
+let crashRecoverTimer = 0;
 let renderFrame = 0;
 let cloudT = 0;
 let elapsed = 0;
@@ -2572,7 +2623,7 @@ let lastFrame = 0;
 
 const TARGET_OBSTACLES = 30;
 const TARGET_NPCS = 10;
-const TARGET_PICKUPS = 10;
+const TARGET_PICKUPS = 5;
 
 let state = 'menu';
 let position = 0;
@@ -3581,14 +3632,33 @@ function wrapZ(dz) {
   return ((dz + trackLength / 2) % trackLength) - trackLength / 2;
 }
 
+/* 防止同一 z 附近三条车道被全部占满，始终至少留出一条可通行的空车道 */
+function wouldBlockAllLanes(z, lane, self) {
+  const occupied = NPC_LANES.map(() => false);
+  for (const o of entities) {
+    if (o === self || o.kind !== 'npc' || o.isRival || o.isWolf || o.isPackRival) continue;
+    if (Math.abs(wrapZ(o.z - z)) >= SEG_LEN * 16) continue;
+    for (let i = 0; i < NPC_LANES.length; i++) {
+      if (Math.abs(o.offset - NPC_LANES[i]) < 0.34) occupied[i] = true;
+    }
+  }
+  let free = 0;
+  for (let i = 0; i < NPC_LANES.length; i++) {
+    const willOccupy = occupied[i] || Math.abs(NPC_LANES[i] - lane) < 0.34;
+    if (!willOccupy) free++;
+  }
+  return free < 1;
+}
+
 function pickFreeLane(z, self) {
   const lanes = NPC_LANES.slice().sort(() => Math.random() - 0.5);
   for (const l of lanes) {
     const off = l + rnd(-0.05, 0.05);
+    if (wouldBlockAllLanes(z, off, self)) continue;
     let ok = true;
     for (const o of entities) {
       if (o === self || o.kind === 'pickup') continue;
-      if (Math.abs(wrapZ(o.z - z)) < SEG_LEN * 3.5 && Math.abs(o.offset - off) < 0.46) {
+      if (Math.abs(wrapZ(o.z - z)) < SEG_LEN * 9 && Math.abs(o.offset - off) < 0.46) {
         ok = false; break;
       }
     }
@@ -3648,11 +3718,13 @@ function spawnNPCAt(z) {
   const zz = z !== undefined ? z : aheadZ(SEG_LEN * 90, SEG_LEN * 200);
   const diff = DIFFICULTIES[currentDiffIndex];
   let offset = pickFreeLane(zz, null);
-  if (!laneFree(offset, zz, SEG_LEN * 4.5, SEG_LEN * 4.5, null)) {
+  if (!laneFree(offset, zz, SEG_LEN * 11, SEG_LEN * 11, null) || wouldBlockAllLanes(zz, offset, null)) {
     const alt = NPC_LANES.filter(l => Math.abs(l - offset) > 0.3).sort(() => Math.random() - 0.5);
     offset = null;
     for (const l of alt) {
-      if (laneFree(l, zz, SEG_LEN * 4.5, SEG_LEN * 4.5, null)) { offset = l + rnd(-0.05, 0.05); break; }
+      if (laneFree(l, zz, SEG_LEN * 11, SEG_LEN * 11, null) && !wouldBlockAllLanes(zz, l, null)) {
+        offset = l + rnd(-0.05, 0.05); break;
+      }
     }
     if (offset === null) return null;
   }
@@ -3662,7 +3734,8 @@ function spawnNPCAt(z) {
     offset: offset, targetOffset: offset,
     speed: spd, baseSpeed: spd, npcName: pickNPCName(),
     hit: false, hitTimer: 0, nearDone: false, prevDz: undefined,
-    laneTimer: rnd(1.2, 3.5), tilt: 0, braking: false, aiSkill: rnd(0.75, 1.25)
+    laneTimer: rnd(1.2, 3.5), tilt: 0, braking: false, aiSkill: rnd(0.75, 1.25),
+    ramRoll: Math.random() < 0.20
   };
   applyNPCProfile(e, spd);
   entities.push(e);
@@ -3678,6 +3751,7 @@ function resetNPC(e, z) {
   e.npcName = pickNPCName(e.npcName);
   e.hit = false; e.hitTimer = 0; e.nearDone = false; e.prevDz = undefined;
   e.laneTimer = rnd(1.2, 3.5); e.tilt = 0; e.braking = false; e.aiSkill = rnd(0.75, 1.25);
+  e.ramRoll = Math.random() < 0.20;
   applyNPCProfile(e, spd);
 }
 
@@ -3798,7 +3872,6 @@ function updateRivalCar(e, dt, playerZ) {
 }
 
 function updateNPCs(dt, playerZ) {
-  const diff = DIFFICULTIES[currentDiffIndex];
   for (const e of entities) {
     if (e.kind !== 'npc') continue;
           if (e.isPackRival) { updatePackRival(e, dt); continue; }
@@ -3841,7 +3914,7 @@ function updateNPCs(dt, playerZ) {
       let chosen = null;
       for (const lane of candidates) {
         if (Math.abs(lane - e.offset) < 0.15) continue;
-        if (laneFree(lane, e.z, lookAhead * 1.25, SEG_LEN * 2, e)) { chosen = lane; break; }
+        if (laneFree(lane, e.z, lookAhead * 1.25, SEG_LEN * 2, e) && !wouldBlockAllLanes(e.z, lane, e)) { chosen = lane; break; }
       }
       if (chosen !== null) {
         e.targetOffset = chosen + rnd(-0.05, 0.05);
@@ -3852,29 +3925,29 @@ function updateNPCs(dt, playerZ) {
     } else if (e.laneTimer <= 0 && !(dzP > 0 && dzP < SEG_LEN * 32)) {
       /* 随机变道，让车流更生动 */
       e.laneTimer = rnd(2.2, 5.2);
-      if (Math.random() < 0.55) {
+      if (Math.random() < 0.40) {
         const lanes = NPC_LANES.filter(l => Math.abs(l - e.targetOffset) > 0.3);
         const lane = pick(lanes) + rnd(-0.05, 0.05);
-        if (laneFree(lane, e.z, lookAhead, SEG_LEN * 2, e)) e.targetOffset = lane;
+        if (laneFree(lane, e.z, lookAhead, SEG_LEN * 2, e) && !wouldBlockAllLanes(e.z, lane, e)) e.targetOffset = lane;
       }
     }
 
-    /* 与玩家互动：普通难度避让，极限难度会卡位防守 */
+    /* 与玩家互动：每辆车每次接近只掷一次骰子，20% 概率主动变道撞人，其余 80% 主动避让 */
     const lateralP = playerX - e.offset;
-    if (Math.abs(dzP) < SEG_LEN * 6 && Math.abs(lateralP) < 0.62) {
-      if (diff.key === 'hard' && dzP > 0 && Math.random() < 0.35) {
+    if (Math.abs(dzP) < SEG_LEN * 6 && Math.abs(lateralP) < 0.62 && dzP > 0) {
+      if (e.ramRoll) {
         let blockLane = NPC_LANES[0];
         for (const l of NPC_LANES) {
           if (Math.abs(l - playerX) < Math.abs(blockLane - playerX)) blockLane = l;
         }
-        if (laneFree(blockLane, e.z, lookAhead, SEG_LEN * 2, e)) e.targetOffset = blockLane;
-      } else if (diff.key !== 'hard' && dzP > 0 && Math.abs(lateralP) < 0.55) {
+        if (laneFree(blockLane, e.z, lookAhead, SEG_LEN * 2, e) && !wouldBlockAllLanes(e.z, blockLane, e)) e.targetOffset = blockLane;
+      } else if (Math.abs(lateralP) < 0.55) {
         const away = clamp(e.offset - Math.sign(lateralP || 1) * 0.45, -0.72, 0.72);
         let lane = NPC_LANES[0];
         for (const l of NPC_LANES) {
           if (Math.abs(l - away) < Math.abs(lane - away)) lane = l;
         }
-        if (laneFree(lane, e.z, lookAhead, SEG_LEN * 2, e)) e.targetOffset = lane;
+        if (laneFree(lane, e.z, lookAhead, SEG_LEN * 2, e) && !wouldBlockAllLanes(e.z, lane, e)) e.targetOffset = lane;
       }
     }
 
@@ -3933,7 +4006,7 @@ function spawnInitialEntities() {
       if (spawnNPCAt(z)) break;
     }
   }
-  for (let i = 0; i < (gameMode === 'endless' ? TARGET_PICKUPS + 6 : TARGET_PICKUPS); i++) {
+  for (let i = 0; i < (gameMode === 'endless' ? TARGET_PICKUPS + 2 : TARGET_PICKUPS); i++) {
     const z = rnd(SEG_LEN * 18, span - SEG_LEN * 6);
     spawnPickupAt(z);
   }
@@ -3954,9 +4027,9 @@ function project(p, camX, camY, camZ) {
   p.camera.y = (p.world.y || 0) - camY;
   p.camera.z = (p.world.z || 0) - camZ;
   p.screen.scale = CAM_DEPTH / p.camera.z;
-  p.screen.x = Math.round(width / 2 + p.screen.scale * p.camera.x * width / 2);
-  p.screen.y = Math.round(height / 2 - p.screen.scale * p.camera.y * height / 2);
-  p.screen.w = Math.round(p.screen.scale * ROAD_W * width / 2);
+  p.screen.x = Math.round(width / 2 + p.screen.scale * p.camera.x * projHalfW);
+  p.screen.y = Math.round(horizonY - p.screen.scale * p.camera.y * projHalfH);
+  p.screen.w = Math.round(p.screen.scale * ROAD_W * projHalfW);
 }
 
 function renderSegment(seg, x1, y1, w1, x2, y2, w2, side, theme, fog) {
@@ -3965,24 +4038,48 @@ function renderSegment(seg, x1, y1, w1, x2, y2, w2, side, theme, fog) {
   const l1 = w1 / 38, l2 = w2 / 38;
   const e1 = Math.max(1, w1 / 52), e2 = Math.max(1, w2 / 52);
 
+  /* 草地：柔化明暗条带对比，减少纸片横纹感 */
   ctx.fillStyle = c.grass;
   ctx.fillRect(0, y2, width, Math.max(1, y1 - y2 + 1));
+  if (side === 'DARK' && w1 > 6) {
+    ctx.globalAlpha = 0.42;
+    ctx.fillStyle = theme.ground;
+    ctx.fillRect(0, y2, width, Math.max(1, y1 - y2 + 1));
+    ctx.globalAlpha = 1;
+  }
+
+  /* 路肩环境光遮蔽：草地与路缘交界处的柔和暗带 */
+  if (w1 > 6) {
+    ctx.globalAlpha = 0.20;
+    poly(ctx, x1 - w1 - r1 * 2.6, y1, x1 - w1 - r1, y1, x2 - w2 - r2, y2, x2 - w2 - r2 * 2.6, y2, '#000000');
+    poly(ctx, x1 + w1 + r1, y1, x1 + w1 + r1 * 2.6, y1, x2 + w2 + r2 * 2.6, y2, x2 + w2 + r2, y2, '#000000');
+    ctx.globalAlpha = 1;
+  }
 
   /* 路肩投影 */
   poly(ctx, x1 - w1 - r1 * 1.3, y1, x1 - w1 - r1, y1, x2 - w2 - r2, y2, x2 - w2 - r2 * 1.3, y2, 'rgba(0,0,0,.16)');
   poly(ctx, x1 + w1 + r1, y1, x1 + w1 + r1 * 1.3, y1, x2 + w2 + r2 * 1.3, y2, x2 + w2 + r2, y2, 'rgba(0,0,0,.16)');
 
-  /* 路缘石 */
+  /* 路缘石 + 顶部受光斜面，强化立体厚度 */
   poly(ctx, x1 - w1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - w2 - r2, y2, c.rumble);
   poly(ctx, x1 + w1 + r1, y1, x1 + w1, y1, x2 + w2, y2, x2 + w2 + r2, y2, c.rumble);
+  if (w1 > 10) {
+    ctx.globalAlpha = 0.24;
+    poly(ctx, x1 - w1 - r1, y1, x1 - w1 - r1 * 0.55, y1, x2 - w2 - r2 * 0.55, y2, x2 - w2 - r2, y2, '#ffffff');
+    poly(ctx, x1 + w1 + r1 * 0.55, y1, x1 + w1 + r1, y1, x2 + w2 + r2, y2, x2 + w2 + r2 * 0.55, y2, '#ffffff');
+    ctx.globalAlpha = 1;
+  }
 
   /* 路面 */
   poly(ctx, x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, c.road);
 
-  /* 路面反光与轮胎磨痕 */
+  /* 路面立体塑形：拱形受光 + 两侧压暗 + 轮胎磨痕 */
   if (w1 > 8) {
-    ctx.globalAlpha = 0.10;
+    ctx.globalAlpha = 0.09;
     poly(ctx, x1 - w1 * 0.34, y1, x1 + w1 * 0.34, y1, x2 + w2 * 0.34, y2, x2 - w2 * 0.34, y2, '#ffffff');
+    ctx.globalAlpha = 0.055;
+    poly(ctx, x1 - w1 * 0.95, y1, x1 - w1 * 0.72, y1, x2 - w2 * 0.72, y2, x2 - w2 * 0.95, y2, '#000000');
+    poly(ctx, x1 + w1 * 0.72, y1, x1 + w1 * 0.95, y1, x2 + w2 * 0.95, y2, x2 + w2 * 0.72, y2, '#000000');
     ctx.globalAlpha = 0.09;
     poly(ctx, x1 - w1 * 0.9, y1, x1 - w1 * 0.62, y1, x2 - w2 * 0.62, y2, x2 - w2 * 0.9, y2, '#000000');
     poly(ctx, x1 + w1 * 0.62, y1, x1 + w1 * 0.9, y1, x2 + w2 * 0.9, y2, x2 + w2 * 0.62, y2, '#000000');
@@ -4087,22 +4184,39 @@ function renderSegment(seg, x1, y1, w1, x2, y2, w2, side, theme, fog) {
 }
 
 function drawCloud(x, y, s) {
-  ctx.fillStyle = 'rgba(255,255,255,.78)';
+  /* 体积云：底部冷灰阴影 + 顶部受光高光，呈现立体蓬松感 */
+  ctx.save();
+  ctx.fillStyle = 'rgba(120,150,185,.28)';
+  ctx.beginPath();
+  ctx.arc(x + s * 0.12, y + s * 0.46, s * 0.62, 0, Math.PI * 2);
+  ctx.arc(x - s * 0.42, y + s * 0.48, s * 0.44, 0, Math.PI * 2);
+  ctx.arc(x + s * 0.9, y + s * 0.42, s * 0.5, 0, Math.PI * 2);
+  ctx.fill();
+  const cg = ctx.createLinearGradient(x, y - s * 1.1, x, y + s * 0.65);
+  cg.addColorStop(0, 'rgba(255,255,255,.96)');
+  cg.addColorStop(0.58, 'rgba(246,250,255,.86)');
+  cg.addColorStop(1, 'rgba(198,216,238,.66)');
+  ctx.fillStyle = cg;
   ctx.beginPath();
   ctx.arc(x, y, s, 0, Math.PI * 2);
   ctx.arc(x + s * 0.85, y + s * 0.15, s * 0.72, 0, Math.PI * 2);
   ctx.arc(x - s * 0.8, y + s * 0.2, s * 0.62, 0, Math.PI * 2);
   ctx.arc(x + s * 0.1, y - s * 0.5, s * 0.6, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = 'rgba(190,215,240,.35)';
-  ctx.beginPath();
-  ctx.arc(x + s * 0.2, y + s * 0.42, s * 0.55, 0, Math.PI * 2);
-  ctx.arc(x - s * 0.4, y + s * 0.44, s * 0.42, 0, Math.PI * 2);
-  ctx.fill();
+  /* 向阳侧柔光 */
+  ctx.fillStyle = radGrad(ctx, x - s * 0.15, y - s * 0.45, s * 0.75,
+    [[0, 'rgba(255,255,255,.72)'], [1, 'rgba(255,255,255,0)']]);
+  ctx.beginPath(); ctx.arc(x - s * 0.15, y - s * 0.35, s * 0.75, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
 }
 
 function drawHillLayer(yBase, amp, color, seed, shift) {
-  ctx.fillStyle = color;
+  /* 山体渐变：山脊受光提亮、山脚压暗，配合空气透视，避免纯色纸片感 */
+  const hg = ctx.createLinearGradient(0, yBase - amp, 0, yBase + 2);
+  hg.addColorStop(0, shade(color, 0.26));
+  hg.addColorStop(0.45, color);
+  hg.addColorStop(1, shade(color, -0.28));
+  ctx.fillStyle = hg;
   ctx.beginPath();
   ctx.moveTo(0, yBase + 2);
   for (let px = 0; px <= width + 16; px += 16) {
@@ -4115,6 +4229,18 @@ function drawHillLayer(yBase, amp, color, seed, shift) {
   ctx.lineTo(width + 16, yBase + 2);
   ctx.closePath();
   ctx.fill();
+  /* 山脊受光轮廓线 */
+  ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (let px = 0; px <= width + 16; px += 16) {
+    const wx = px + shift;
+    const h = Math.sin(wx * 0.0052 + seed) * 0.5
+            + Math.sin(wx * 0.011 + seed * 2.3) * 0.28
+            + Math.sin(wx * 0.0021 + seed * 4.1) * 0.22;
+    const yy = yBase - (h * 0.5 + 0.5) * amp;
+    if (px === 0) ctx.moveTo(px, yy); else ctx.lineTo(px, yy);
+  }
+  ctx.stroke();
 }
 
 function drawCityLayer(yBase, maxH, color, seed, shift, litWindows) {
@@ -4166,7 +4292,7 @@ function drawMesaLayer(yBase, maxH, color, seed, shift) {
 }
 
 function renderBackground(theme) {
-  const horizon = height / 2;
+  const horizon = horizonY;
   const sky = theme.sky;
 
   /* 天空渐变 */
@@ -4188,14 +4314,28 @@ function renderBackground(theme) {
     }
   }
 
-  /* 太阳 / 月亮 */
+  /* 太阳 / 月亮：多层大气辉光 + 光晕，营造体积光照 */
   const sx = width * 0.76, sy = horizon * 0.4, sr = Math.min(width, height) * 0.06;
-  const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 5);
-  sg.addColorStop(0, theme.sun + 'dd');
-  sg.addColorStop(0.25, theme.sun + '66');
+  const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 7.5);
+  sg.addColorStop(0, theme.sun + 'ee');
+  sg.addColorStop(0.14, theme.sun + '99');
+  sg.addColorStop(0.42, theme.sun + '33');
   sg.addColorStop(1, theme.sun + '00');
   ctx.fillStyle = sg;
-  ctx.beginPath(); ctx.arc(sx, sy, sr * 5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(sx, sy, sr * 7.5, 0, Math.PI * 2); ctx.fill();
+  /* 镜头光晕：沿太阳-画面中心连线的淡彩光斑 */
+  if (!theme.stars) {
+    ctx.save();
+    const fx = sx, fy = sy, lx = width * 0.5, ly = height * 0.52;
+    for (const t of [0.35, 0.62, 0.92]) {
+      const gx = fx + (lx - fx) * t, gy = fy + (ly - fy) * t;
+      const gr = sr * (0.5 + t * 0.9);
+      ctx.fillStyle = radGrad(ctx, gx, gy, gr,
+        [[0, 'rgba(255,244,214,.13)'], [0.6, 'rgba(255,220,180,.05)'], [1, 'rgba(255,220,180,0)']]);
+      ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
   if (theme.neon) {
     /* 合成波条纹落日 */
     ctx.save();
@@ -4376,6 +4516,20 @@ function renderPlayer(theme) {
     }
   }
 
+  /* 玩家车落地接触阴影：腾空时缩小变淡，强化车身与路面的空间关系 */
+  {
+    const lift = clamp(-airY / 260, 0, 1);
+    const shW = carW * (0.62 - lift * 0.16);
+    const shA = 0.44 * (1 - lift * 0.65);
+    ctx.save();
+    ctx.translate(width / 2, height - height * 0.045 + bounce * 0.3);
+    ctx.scale(1, Math.max(0.06, carH * 0.14 / shW));
+    ctx.fillStyle = radGrad(ctx, 0, 0, shW,
+      [[0, 'rgba(0,0,0,' + shA.toFixed(3) + ')'], [0.58, 'rgba(0,0,0,' + (shA * 0.45).toFixed(3) + ')'], [1, 'rgba(0,0,0,0)']]);
+    ctx.beginPath(); ctx.arc(0, 0, shW, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
   /* 无敌闪烁 */
   const blink = playerInvuln > 0 && Math.floor(playerInvuln * 18) % 2 === 0;
   ctx.save();
@@ -4409,6 +4563,19 @@ function renderPlayer(theme) {
     style: car.style, stripe: car.stripe, brake: keys.down && !drifting, avatar: car.style === 4
   });
   paintCtx.globalCompositeOperation = 'source-atop';
+  /* 车漆清漆层：上方天光反射与边缘环境光，赋予更立体的金属体积感 */
+  const coat = paintCtx.createLinearGradient(0, 0, 0, ph);
+  coat.addColorStop(0, 'rgba(220,242,255,.20)');
+  coat.addColorStop(0.28, 'rgba(255,255,255,.05)');
+  coat.addColorStop(0.62, 'rgba(0,0,0,0)');
+  coat.addColorStop(1, 'rgba(0,0,0,.16)');
+  paintCtx.fillStyle = coat; paintCtx.fillRect(0, 0, pw, ph);
+  const rim = paintCtx.createLinearGradient(0, 0, pw, 0);
+  rim.addColorStop(0, 'rgba(255,250,225,.16)');
+  rim.addColorStop(0.18, 'rgba(255,255,255,0)');
+  rim.addColorStop(0.82, 'rgba(255,255,255,0)');
+  rim.addColorStop(1, 'rgba(180,215,255,.12)');
+  paintCtx.fillStyle = rim; paintCtx.fillRect(0, 0, pw, ph);
   const sweep = ((renderFrame * 5 + speed * 0.02) % (pw * 2.3)) - pw * 0.65 + steerAxis * 80;
   for (let i = 0; i < 3; i++) {
     const gx = sweep + i * pw * 0.44;
@@ -4502,10 +4669,10 @@ function drawSpriteItem(item) {
   const def = SPRITES[sp.type];
   if (!def) return;
   const scale = seg.p1.screen.scale;
-  const destW = scale * def.w * width / 2;
-  const destH = scale * def.h * width / 2;
+  const destW = scale * def.w * projHalfW;
+  const destH = scale * def.h * projHalfW;
   if (destW < 3) return;
-  const sxp = seg.p1.screen.x + scale * sp.offset * ROAD_W * width / 2;
+  const sxp = seg.p1.screen.x + scale * sp.offset * ROAD_W * projHalfW;
   const syp = seg.p1.screen.y;
   const dxx = sxp - destW / 2;
   const dyy = syp - destH;
@@ -4519,11 +4686,15 @@ function drawSpriteItem(item) {
   ctx.clip();
   ctx.globalAlpha = clamp(seg.fog * 1.25, 0, 1);
   if (sp.type !== 'gantry' && sp.type !== 'starGate' && sp.type !== 'lightArch') {
-    /* 太阳在右上方，投影向左下偏移，增强立体光照感 */
-    ctx.fillStyle = 'rgba(0,0,0,.20)';
-    ctx.beginPath();
-    ctx.ellipse(sxp - destW * 0.08, syp, destW * 0.42, Math.max(2, destH * 0.05), 0, 0, Math.PI * 2);
-    ctx.fill();
+    /* 太阳在右上方，柔和接触阴影向左下偏移，增强落地立体感 */
+    const shR = Math.max(2, destW * 0.58);
+    ctx.save();
+    ctx.translate(sxp - destW * 0.10, syp);
+    ctx.scale(1, Math.max(0.06, destH * 0.07 / shR));
+    ctx.fillStyle = radGrad(ctx, 0, 0, shR,
+      [[0, 'rgba(0,0,0,.30)'], [0.55, 'rgba(0,0,0,.14)'], [1, 'rgba(0,0,0,0)']]);
+    ctx.beginPath(); ctx.arc(0, 0, shR, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
   def.draw(ctx, dxx, dyy, destW, destH, facing, seg.fog);
   ctx.restore();
@@ -4537,11 +4708,11 @@ function drawEntityItem(item) {
   const py = lerp(seg.p1.screen.y, seg.p2.screen.y, t);
   const pscale = lerp(seg.p1.screen.scale, seg.p2.screen.scale, t);
 
-  const destW = pscale * e.width * width / 2;
-  const destH = pscale * e.height * width / 2;
+  const destW = pscale * e.width * projHalfW;
+  const destH = pscale * e.height * projHalfW;
   if (destW < 3) return;
 
-  const sx = px + pscale * e.offset * ROAD_W * width / 2;
+  const sx = px + pscale * e.offset * ROAD_W * projHalfW;
   const sy = py;
 
   ctx.save();
@@ -4616,6 +4787,16 @@ function drawEntityItem(item) {
   }
 
   if (e.kind === 'npc') {
+    /* 落地软阴影：贴合透视缩放，让车辆真正「压」在路面上 */
+    if (destW > 10) {
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.scale(1, Math.max(0.08, destH * 0.11 / (destW * 0.62)));
+      ctx.fillStyle = radGrad(ctx, 0, 0, destW * 0.62,
+        [[0, 'rgba(0,0,0,.42)'], [0.6, 'rgba(0,0,0,.18)'], [1, 'rgba(0,0,0,0)']]);
+      ctx.beginPath(); ctx.arc(0, 0, destW * 0.62, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
     const moving = Math.abs((e.targetOffset || 0) - e.offset) > 0.05;
     const blinkPhase = Math.floor(renderFrame * 0.22) % 2 === 0;
     const blinker = moving && blinkPhase ? (e.targetOffset > e.offset ? 1 : -1) : 0;
@@ -4634,6 +4815,17 @@ function drawEntityItem(item) {
         brake: e.braking || e.hitTimer > 0,
         blinker: blinker, avatar: !!e.isRival
       });
+    }
+    /* 刹车尾灯辉光：近距车辆强化立体与危险提示 */
+    if ((e.braking || e.hitTimer > 0) && destW > 20 && e.vehicleKind !== 'moto') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (const side of [-1, 1]) {
+        const tx = sx + side * destW * 0.27, ty = sy - destH * 0.36;
+        ctx.fillStyle = radGrad(ctx, tx, ty, destW * 0.20, [[0, 'rgba(255,45,65,.45)'], [1, 'rgba(255,45,65,0)']]);
+        circle(ctx, tx, ty, destW * 0.20);
+      }
+      ctx.restore();
     }
     if (e.isRival) {
       /* 对手氮气尾焰 */
@@ -4833,6 +5025,25 @@ function render() {
     ctx.lineTo(width * 0.5 + spread, height * 0.52);
     ctx.lineTo(width * 0.5 + width * 0.07, height * 0.90);
     ctx.closePath(); ctx.fill();
+  }
+
+  /* 空气透视：地平线附近的柔和雾光，让远景路面自然融入天空 */
+  const hazeG = ctx.createLinearGradient(0, horizonY - 4, 0, horizonY + (height - horizonY) * 0.34);
+  hazeG.addColorStop(0, (theme.fog || '#dceaf5') + '55');
+  hazeG.addColorStop(0.5, (theme.fog || '#dceaf5') + '1c');
+  hazeG.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = hazeG;
+  ctx.fillRect(0, horizonY - 4, width, (height - horizonY) * 0.34 + 4);
+
+  /* 定向日照氛围：从右上方太阳方向洒下的暖光，统一全场景光照 */
+  if (!theme.stars && !theme.neon && wxRain < 0.4) {
+    const sunX = width * 0.76, sunY = horizonY * 0.40;
+    const wash = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, Math.max(width, height) * 0.95);
+    wash.addColorStop(0, 'rgba(255,246,210,.13)');
+    wash.addColorStop(0.45, 'rgba(255,238,196,.05)');
+    wash.addColorStop(1, 'rgba(255,238,196,0)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, width, height);
   }
 
   /* 近景压暗，强化纵深 */
@@ -5240,6 +5451,7 @@ function update(dt) {
 
   if (gameMode !== 'endless') elapsed += dt;
   if (playerInvuln > 0) playerInvuln -= dt;
+  if (crashRecoverTimer > 0) crashRecoverTimer = Math.max(0, crashRecoverTimer - dt);
   if (comboTimer > 0) {
     comboTimer -= dt;
     if (comboTimer <= 0) { combo = 0; elCombo.classList.remove('on'); }
@@ -5414,16 +5626,18 @@ function update(dt) {
   playerX -= dt * Math.min(1.2, spdF) * playerSegment.curve * CENTRIFUGAL * (drifting ? 0.58 : 0.86) * wetSlide;
   playerX += crossGust * dt * (0.5 + speedPercent * 0.6);
 
+  /* 撞车后短暂乏力：提速变慢，让撞击减速更有分量 */
+  const crashAccelMult = crashRecoverTimer > 0 ? 0.42 : 1;
   if (boosting) {
-    speed = accelerate(speed, accelRate * 1.50, dt);
+    speed = accelerate(speed, accelRate * 1.50 * crashAccelMult, dt);
   } else if (wheelieTimer > 0) {
-    speed = accelerate(speed, accelRate * 1.25, dt);
+    speed = accelerate(speed, accelRate * 1.25 * crashAccelMult, dt);
   } else if (driftBoostTimer > 0) {
-    speed = accelerate(speed, accelRate * 1.45, dt);
+    speed = accelerate(speed, accelRate * 1.45 * crashAccelMult, dt);
   } else if (keys.down) {
     speed = accelerate(speed, drifting ? brakeRate * 0.22 : brakeRate, dt);
   } else if (keys.up || autoThrottle) {
-    speed = accelerate(speed, accelRate * (drafting ? 1.14 : 1), dt);
+    speed = accelerate(speed, accelRate * (drafting ? 1.14 : 1) * crashAccelMult, dt);
   } else {
     speed = accelerate(speed, decelRate, dt);
   }
@@ -5614,9 +5828,11 @@ function update(dt) {
         impactPushTime = 0.26; impactPushDir = dir; haptic([45, 20, 35]);
         if (shield) {
           consumeShield();
-          speed *= 0.94;
+          speed *= 0.86;
+          crashRecoverTimer = 0.25;
         } else {
-          speed = Math.max(maxSpeed * 0.44, speed * (e.kind === 'npc' ? 0.78 : 0.70));
+          speed = Math.max(maxSpeed * 0.26, speed * (e.kind === 'npc' ? 0.56 : 0.48));
+          crashRecoverTimer = 0.60;
           if (currentIP() === 'palace') palaceDemote();
           sectorClean = false; flow *= 0.55;
           shake = 0.65;
@@ -5678,9 +5894,11 @@ function update(dt) {
           if (playerInvuln <= 0) {
             if (shield) {
               consumeShield();
-              speed *= 0.84;
+              speed *= 0.74;
+              crashRecoverTimer = 0.25;
             } else {
-              speed *= 0.50;
+              speed *= 0.34;
+              crashRecoverTimer = 0.60;
               if (currentIP() === 'palace') palaceDemote();
               sectorClean = false; flow *= 0.30;
               shake = 0.7;
@@ -5740,31 +5958,30 @@ function update(dt) {
     let dz = playerZ - e.z;
     dz = ((dz + trackLength / 2) % trackLength) - trackLength / 2;
     const magAll = flowTimer > 0 || (brotherTimer > 0 && brotherPower === 1);
-    if (dz > -SEG_LEN * 2 && dz < (magAll ? SEG_LEN * 14 : SEG_LEN * 6) && Math.abs(playerX - e.offset) < (magAll ? 1.25 : 0.58) / LANE_SCALE) {
+    if (dz > -SEG_LEN * 2 && dz < (magAll ? SEG_LEN * 8 : SEG_LEN * 3.2) && Math.abs(playerX - e.offset) < (magAll ? 0.80 : 0.36) / LANE_SCALE) {
       e.offset = lerp(e.offset, playerX, Math.min(1, dt * 7));
     }
-    if (Math.abs(dz) < SEG_LEN * 1.25 && Math.abs(playerX - e.offset) < 0.48 / LANE_SCALE) {
+    if (Math.abs(dz) < SEG_LEN * 0.9 && Math.abs(playerX - e.offset) < 0.34 / LANE_SCALE) {
       collectPickup(e);
       entities.splice(i, 1);
     }
   }
 
-  /* ---- 纯车流补给：维持高密度具名 NPC 车流 + 奖励道具刷新（不再生成静态障碍） ---- */
+  /* ---- 纯车流补给：维持疏密适中的具名 NPC 车流 + 奖励道具刷新（不再生成静态障碍） ---- */
   let npcCount = 0, pickCount = 0;
   for (const e of entities) {
     if (e.kind === 'npc' && !e.isRival && !e.isWolf && !e.isPackRival) npcCount++;
     else if (e.kind === 'pickup') pickCount++;
   }
   patternDist -= dt * speed;
-  const endlessRamp = gameMode === 'endless' ? Math.min(5, Math.floor((raceDist / 50000) / 3)) : 0;
-  const npcTarget = diffCfg.traffic + (phaseIdx >= 2 ? 3 : phaseIdx >= 1 ? 1 : 0) + Math.floor(endlessRamp * 0.6);
+  const npcTarget = diffCfg.traffic + (phaseIdx >= 2 ? 1 : 0);
   if (npcCount < npcTarget) spawnNPCAt(aheadZ(SEG_LEN * 90, SEG_LEN * 225));
   if (patternDist <= 0) {
     for (let n = 0; n < 2 && npcCount + n < npcTarget; n++) {
       spawnNPCAt(aheadZ(SEG_LEN * (75 + n * 55), SEG_LEN * (120 + n * 55)));
     }
     spawnPickupAt(aheadZ(SEG_LEN * 65, SEG_LEN * 150), pick(NPC_LANES), defaultPickupTypeForTheme());
-    patternDist = SEG_LEN * rnd(42, 64);
+    patternDist = SEG_LEN * rnd(90, 130);
   }
   if (pickCount < TARGET_PICKUPS) spawnPickupAt(aheadZ(SEG_LEN * 65, SEG_LEN * 170), pick(NPC_LANES), defaultPickupTypeForTheme());
 
@@ -6419,6 +6636,9 @@ const bgmSynthRowEl = document.getElementById('bgmSynthRow');
 
 function currentOnlinePoolKey() {
   if (bgmSource === 'local') return '__local';
+  /* 四大 IP 主题切换时，在线音源跟随切换为对应 OST 曲库 */
+  const ip = currentIP();
+  if (ip && ONLINE_LIBRARY[ip]) return ip;
   return 'mix';
 }
 function currentOnlineTrack() {
@@ -6995,7 +7215,16 @@ function renderTrackRadar() {
   if (!radarEnabled || (state !== 'playing' && state !== 'countdown')) return;
   const small = width < 700;
   const rw = small ? 104 : 152, rh = small ? 50 : 60;
-  const rx = width - rw - (small ? 10 : 18), ry = small ? 116 : 112;
+  /* 雷达始终排在成绩/对话卡片下方，避免名次行数变多或弹广播时遮挡地图卡片 */
+  const rx = width - rw - (small ? 10 : 18);
+  let clearBottom = 0;
+  for (const id of ['hud-info', 'radio']) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > rx && r.left < rx + rw) clearBottom = Math.max(clearBottom, r.bottom);
+  }
+  const ry = Math.max(small ? 116 : 112, Math.round(clearBottom + 8));
   ctx.save();
   ctx.fillStyle = 'rgba(8,16,32,.66)';
   rrect(ctx, rx, ry, rw, rh, 9); ctx.fill();
@@ -7407,7 +7636,7 @@ Object.keys(THEMES).filter(k => !THEMES[k].ip).forEach(key => {
     elTheme.textContent = t.name;
     buildTrack(key);
     position = 0; raceDist = 0; speed = 0; playerX = 0;
-    shake = 0; playerInvuln = 0; flash = 0;
+    shake = 0; playerInvuln = 0; crashRecoverTimer = 0; flash = 0;
     camRoll = 0; camZoom = 1; camSway = 0; carTilt = 0;
     updateMenuBest();
   });
@@ -7434,7 +7663,7 @@ IP_CARD_INFO.forEach(info => {
     elTheme.textContent = info.title;
     buildTrack(info.key);
     position = 0; raceDist = 0; speed = 0; playerX = 0;
-    shake = 0; playerInvuln = 0; flash = 0;
+    shake = 0; playerInvuln = 0; crashRecoverTimer = 0; flash = 0;
     camRoll = 0; camZoom = 1; camSway = 0; carTilt = 0;
     updateMenuBest();
     sfx('pickup');
@@ -7717,13 +7946,13 @@ function startGame() {
   elapsed = 0; nitro = 0.35; boosting = false; wasBoosting = false; nitroOn = false; nitroLocked = false; nitroDenyTimer = 0; wheelieTimer = 0; wheelieCooldown = 0; wheelieAmount = 0; wheelieBtnHeld = false;
   score = 0; combo = 0; comboTimer = 0; bestCombo = 0; topSpeedReached = 0;
   nearMisses = 0; pickupsCollected = 0; overtakes = 0; nextMilestone = 0.25; lastRank = 'C';
-  shake = 0; flash = 0; playerInvuln = 0; carTilt = 0;
+  shake = 0; flash = 0; playerInvuln = 0; crashRecoverTimer = 0; carTilt = 0;
   shield = false; isOffRoad = false; flow = 0; flowTimer = 0; sectorClean = true; inTunnel = false;
   resetIPState();
   drifting = false; driftTime = 0; driftBank = 0; driftBoostTimer = 0;
   drafting = false; wasDrafting = false; slipstream = 0; slingshotTimer = 0;
   jumpT = 0; airY = 0; jumpCooldown = 1.2; jumpPeak = 0; jumpScored = false;
-  patternDist = SEG_LEN * 36; lastPhaseIdx = 0; jumpsLanded = 0;
+  patternDist = SEG_LEN * 80; lastPhaseIdx = 0; jumpsLanded = 0;
   musicNextTime = 0; musicStep = 0;
   elPhaseLabel.textContent = '热身赛段'; elShieldPill.classList.remove('on');
   bgScroll = 0;
@@ -7963,10 +8192,10 @@ window.addEventListener('keyup', e => {
 
 function clearKeys() {
   keys.left = keys.right = keys.up = keys.down = keys.boost = false; nitroOn = false;
-  steerAxis = 0; latVel = 0; touchSteer = 0; touchSteerPid = null; impactPushTime = 0;
+  steerAxis = 0; latVel = 0; touchSteer = 0; touchSteerPid = null; impactPushTime = 0; crashRecoverTimer = 0;
   drifting = false; driftAngle = 0; driftDir = 0; driftTime = 0; driftBank = 0; carYawShear = 0;
-  const stick = document.getElementById('steerStick');
-  if (stick) stick.style.display = 'none';
+  wheelPid = null; wheelDeg = 0;
+  if (wheelRotorEl) { wheelRotorEl.classList.remove('returning'); wheelRotorEl.style.transform = 'rotate(0deg)'; }
   document.querySelectorAll('.tbtn.on').forEach(b => b.classList.remove('on'));
 }
 
@@ -7990,47 +8219,60 @@ document.querySelectorAll('.tbtn').forEach(btn => {
   btn.addEventListener('lostpointercapture', off);
 });
 
-/* 触屏模拟方向盘：直接在赛道画面左右拖动即可精细控制转向幅度，与氮气/刹车多指并行 */
-const gameCanvas = document.getElementById('game');
-const steerStickEl = document.getElementById('steerStick');
-const steerKnobEl = steerStickEl ? steerStickEl.querySelector('i') : null;
-function paintSteerStick() {
-  if (!steerStickEl) return;
-  steerStickEl.style.left = touchSteerRingX + 'px';
-  steerStickEl.style.top = touchSteerRingY + 'px';
-  if (steerKnobEl) steerKnobEl.style.transform = 'translate(calc(-50% + ' + (touchSteer * 27).toFixed(1) + 'px), -50%)';
+/* 手机端方向盘：按住盘面旋转即可模拟真实转向，松手回正，与氮气/漂移多指并行 */
+const steerWheelEl = document.getElementById('steerWheel');
+const wheelRotorEl = steerWheelEl ? steerWheelEl.querySelector('.wheel-rotor') : null;
+const WHEEL_MAX_DEG = 135;
+let wheelPid = null, wheelDeg = 0, wheelStartAngle = 0, wheelStartDeg = 0, wheelStartX = 0, wheelMode = 'angle';
+
+function wheelAngleAt(e) {
+  const r = steerWheelEl.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  return { ang: Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI,
+           dist: Math.hypot(e.clientX - cx, e.clientY - cy), cx: cx, cy: cy };
 }
-gameCanvas.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'mouse' || state !== 'playing' || touchSteerPid !== null) return;
-  touchSteerPid = e.pointerId;
-  touchSteerAnchor = e.clientX; touchSteerRingX = e.clientX; touchSteerRingY = e.clientY;
-  touchSteer = 0;
-  try { gameCanvas.setPointerCapture(e.pointerId); } catch (err) {}
-  if (steerStickEl) steerStickEl.style.display = 'block';
-  paintSteerStick();
-});
-gameCanvas.addEventListener('pointermove', e => {
-  if (e.pointerId !== touchSteerPid) return;
-  const maxR = 78;
-  let dx = e.clientX - touchSteerAnchor;
-  if (Math.abs(dx) > maxR) {
-    const shift = Math.sign(dx) * (Math.abs(dx) - maxR);
-    touchSteerAnchor += shift;
-    touchSteerRingX += shift;
-    dx = Math.sign(dx) * maxR;
+function wheelDeltaAngle(a, b) {
+  let d = a - b;
+  while (d > 180) d -= 360;
+  while (d < -180) d += 360;
+  return d;
+}
+function paintWheel() {
+  touchSteer = clamp(wheelDeg / WHEEL_MAX_DEG, -1, 1);
+  if (wheelRotorEl) wheelRotorEl.style.transform = 'rotate(' + wheelDeg.toFixed(1) + 'deg)';
+}
+if (steerWheelEl) {
+  steerWheelEl.addEventListener('pointerdown', e => {
+    if (state !== 'playing' && state !== 'countdown') return;
+    e.preventDefault();
+    const p = wheelAngleAt(e);
+    wheelPid = e.pointerId;
+    wheelStartDeg = wheelDeg; wheelStartX = e.clientX;
+    /* 靠近中心抓握时改用横向拖动，避免角度抖动 */
+    wheelMode = p.dist < 18 ? 'x' : 'angle';
+    wheelStartAngle = p.ang;
+    if (wheelRotorEl) wheelRotorEl.classList.remove('returning');
+    try { steerWheelEl.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  steerWheelEl.addEventListener('pointermove', e => {
+    if (e.pointerId !== wheelPid) return;
+    e.preventDefault();
+    const delta = wheelMode === 'x'
+      ? (e.clientX - wheelStartX) * 2.4
+      : wheelDeltaAngle(wheelAngleAt(e).ang, wheelStartAngle);
+    wheelDeg = clamp(wheelStartDeg + delta, -WHEEL_MAX_DEG, WHEEL_MAX_DEG);
+    paintWheel();
+  });
+  function endWheelDrag(e) {
+    if (wheelPid === null || (e && e.pointerId !== undefined && e.pointerId !== wheelPid)) return;
+    wheelPid = null; wheelDeg = 0; touchSteer = 0;
+    if (wheelRotorEl) { wheelRotorEl.classList.add('returning'); wheelRotorEl.style.transform = 'rotate(0deg)'; }
   }
-  touchSteer = Math.abs(dx) < 5 ? 0 : clamp(dx / 62, -1, 1);
-  paintSteerStick();
-});
-function endSteerDrag(e) {
-  if (e && touchSteerPid !== null && e.pointerId !== undefined && e.pointerId !== touchSteerPid) return;
-  touchSteerPid = null; touchSteer = 0;
-  if (steerStickEl) steerStickEl.style.display = 'none';
+  steerWheelEl.addEventListener('pointerup', endWheelDrag);
+  steerWheelEl.addEventListener('pointercancel', endWheelDrag);
+  steerWheelEl.addEventListener('lostpointercapture', endWheelDrag);
+  steerWheelEl.addEventListener('contextmenu', e => e.preventDefault());
 }
-gameCanvas.addEventListener('pointerup', endSteerDrag);
-gameCanvas.addEventListener('pointercancel', endSteerDrag);
-gameCanvas.addEventListener('lostpointercapture', endSteerDrag);
-gameCanvas.addEventListener('contextmenu', e => e.preventDefault());
 
 const pauseBtn = document.getElementById('pauseBtn');
 pauseBtn.addEventListener('click', () => {
@@ -8040,7 +8282,7 @@ pauseBtn.addEventListener('click', () => {
 if (isTouch) {
   document.addEventListener('contextmenu', e => e.preventDefault());
   const keysHint = document.getElementById('keys');
-  keysHint.innerHTML = '<kbd>◀</kbd><kbd>▶</kbd> 转向 &nbsp;·&nbsp; 自动油门 &nbsp;·&nbsp; ' +
+  keysHint.innerHTML = '<kbd>方向盘</kbd> 转动转向 &nbsp;·&nbsp; 自动油门 &nbsp;·&nbsp; ' +
     '<kbd>▼</kbd>+转向 漂移 &nbsp;·&nbsp; <kbd>⚡</kbd> 氮气';
 }
 
