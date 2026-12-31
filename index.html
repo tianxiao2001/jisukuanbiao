@@ -77,6 +77,10 @@
   .car-card .cstat{display:flex;gap:3px;margin-top:7px}
   .car-card .cstat i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
   .car-card .cstat i.on{background:linear-gradient(90deg,#38f9d7,#43e97b)}
+  .car-card .cperf{display:flex;gap:4px;margin-top:5px}
+  .car-card .cperf span{flex:1;min-width:0;text-align:center;line-height:1.2}
+  .car-card .cperf small{display:block;font-size:9px;color:#8fa3c0;letter-spacing:.5px}
+  .car-card .cperf b{font-size:11px;color:#e2f5ff;font-weight:800}
 
   #startBtn{margin-top:6px;padding:16px 64px;font-size:19px;font-weight:800;letter-spacing:4px;
     color:#04140a;cursor:pointer;border:none;border-radius:50px;
@@ -670,18 +674,17 @@
   .entry-txt small{font-size:10px;letter-spacing:2px;color:#8aa2c4;font-weight:700}
   .entry-txt b{font-size:14px;font-weight:800;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .entry-txt em{font-style:normal;font-size:10px;color:#67e8f9;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .menu-music{width:100%;padding:10px 12px 7px;border-radius:14px;text-align:left;
+  .menu-music{width:100%;padding:7px 12px;border-radius:14px;text-align:left;
     background:linear-gradient(165deg,rgba(20,31,54,.76),rgba(9,14,28,.62));
     border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 22px rgba(0,0,0,.22);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .menu-music .mm-head{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-  .menu-music .mm-ico{font-size:14px}
-  .menu-music .mm-title{font-size:12px;letter-spacing:2px;color:#dbeafe}
-  .menu-music .mm-hint{font-size:10px;letter-spacing:1px;color:#8ba3c4;margin-left:auto}
-  .menu-music .seg-label,.menu-music .vol-row .seg-label{width:34px;flex:0 0 34px}
-  .menu-music .seg-row:first-of-type{margin-top:0}
-  .menu-music .cfg-msg{margin-top:2px;min-height:0}
-  .menu-music .cfg-msg:empty{display:none}
+  .menu-music .mm-mini{display:flex;align-items:center;gap:8px}
+  .menu-music .mm-ico{font-size:14px;flex:0 0 auto}
+  .menu-music .mm-mini-song{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#e0f2fe;letter-spacing:.3px}
+  .menu-music .mm-mini-btn{flex:0 0 auto;padding:4px 10px;border-radius:999px;font-size:11px;font-family:inherit;
+    color:#67e8f9;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.28);cursor:pointer;transition:background .15s;touch-action:manipulation}
+  .menu-music .mm-mini-btn:hover{background:rgba(103,232,249,.2)}
+  .menu-music .mm-mini-vol{margin-top:5px}
   .menu-cta{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
   #menu .menu-cta #startBtn{margin-top:0}
   #menu .menu-cta #menuBest{margin-top:0;font-size:12px;text-align:center;line-height:1.6}
@@ -713,11 +716,27 @@
   .sheet-sec-t{font-size:11px;letter-spacing:2px;color:#9fb6d4;font-weight:700;margin-bottom:6px}
   .sheet-sec .seg-row{margin-top:8px}
   .sheet-sec .seg-row:first-of-type{margin-top:2px}
+  .sheet-sec .cfg-msg:empty{display:none}
   .sheet-sec #menuTip{font-size:12px;line-height:1.7;text-align:left;color:#b9cbe4;margin:0}
   .sheet-sec .tip-extra{margin-top:6px;font-size:11px;line-height:1.6;color:#8fa9cc}
   .sheet-sec .tip-extra b{color:#86efac}
   .sheet-pane .row{padding:2px 0 4px}
   .pick-tip{margin-top:12px;font-size:11px;color:#8fa9cc;text-align:center;line-height:1.6}
+  .car-intro{margin:0 0 10px;padding:10px 12px;border-radius:13px;border:1px solid rgba(103,232,249,.22);
+    background:linear-gradient(160deg,rgba(24,38,64,.78),rgba(10,16,30,.62));text-align:left;font-size:11px;color:#a9c2e0;line-height:1.65}
+  .car-intro .ci-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .car-intro .ci-tag{font-size:10px;font-weight:800;color:#082f49;background:linear-gradient(90deg,#67e8f9,#38f9d7);padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .car-intro .ci-name{font-size:14px;font-weight:900;color:#f0f9ff;letter-spacing:.5px}
+  .car-intro .ci-brand{font-size:10px;color:#8fa3c0;margin-left:auto;white-space:nowrap}
+  .car-intro .ci-perf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 7px}
+  .car-intro .ci-cell{padding:6px 4px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);text-align:center}
+  .car-intro .ci-cell small{display:block;font-size:9.5px;color:#8fa3c0;letter-spacing:1px}
+  .car-intro .ci-cell b{display:block;margin-top:2px;font-size:14px;color:#fde68a;font-weight:900}
+  .car-intro .ci-cell b em{font-style:normal;font-size:9px;font-weight:600;color:#9fb6d4;margin-left:2px}
+  .car-intro .ci-desc{color:#d4e6f8}
+  .car-intro .ci-tip{margin-top:4px;color:#8fd7e8;font-size:10.5px}
+  .car-intro .ci-note{margin-top:4px;color:#7f95b3;font-size:9.5px}
+  @media(max-width:700px){ .car-intro .ci-perf{grid-template-columns:repeat(2,minmax(0,1fr))} .car-intro .ci-name{font-size:13px} }
   @media(max-width:700px){
     #menu{padding:12px 10px 14px;gap:9px}
     #menu .section.mode-sec{padding:9px 10px 10px}
@@ -900,26 +919,12 @@
     </div>
 
     <div class="menu-music" id="menuMusic">
-      <div class="mm-head">
+      <div class="mm-mini">
         <span class="mm-ico">🎵</span>
-        <b class="mm-title">音乐设置</b>
-        <span class="mm-hint">音源 · 曲库 · 音量</span>
+        <span class="mm-mini-song" id="miniNowSong" title="当前播放">♪ 准备加载在线音乐</span>
+        <button class="mm-mini-btn" id="musicSettingsBtn" type="button" aria-label="打开音乐设置">音乐设置 ›</button>
       </div>
-      <div class="seg-row"><span class="seg-label">音源</span><div class="seg-pills" id="bgmSourceList"></div></div>
-      <div class="seg-row" id="bgmSynthRow"><span class="seg-label">BGM</span><div class="seg-pills" id="bgmList"></div></div>
-      <div class="seg-row" id="onlinePoolRow" style="display:none"><span class="seg-label">歌单</span><div class="seg-pills" id="onlinePoolList"></div></div>
-      <div id="onlineBgmBar" style="display:none"><span class="dot-live" id="onlineBgmDot"></span><span id="onlineBgmTitle">准备加载在线音乐</span><button id="onlinePrevBtn" title="上一首">⏮</button><button id="onlineNextBtn" title="下一首">⏭</button><a id="onlineBgmLink" href="#" target="_blank" rel="noopener">来源↗</a></div>
-      <div id="onlineTrackBar" style="display:none"><select id="onlineTrackSel" aria-label="点选当前歌单歌曲"></select></div>
-      <div id="localBgmBar" style="display:none">
-        <div class="lb-row"><select id="localTrackSel"></select><button id="localDelBtn" title="从曲库删除当前歌曲">🗑 删除</button></div>
-      </div>
-      <div class="seg-row"><span class="seg-label">曲库</span><div class="seg-pills" style="flex:1">
-        <button class="tool-btn" id="importAudioBtn" style="flex:1">📂 导入本地音乐（MP3 / WAV / FLAC）</button>
-        <input type="file" id="audioFileInput" accept="audio/*" multiple style="display:none">
-      </div></div>
-      <div class="vol-row"><span class="seg-label">音乐</span><input type="range" id="musicVolRange" min="0" max="100" value="65"><span class="vol-val" id="musicVolVal">65%</span></div>
-      <div class="vol-row"><span class="seg-label">音效</span><input type="range" id="sfxVolRange" min="0" max="100" value="85"><span class="vol-val" id="sfxVolVal">85%</span></div>
-      <div class="cfg-msg" id="musicMsg"></div>
+      <div class="vol-row mm-mini-vol"><span class="seg-label">音乐</span><input type="range" id="musicVolRange" min="0" max="100" value="65"><span class="vol-val" id="musicVolVal">65%</span></div>
     </div>
 
     <div class="menu-cta">
@@ -967,6 +972,13 @@
         </div>
 
         <div class="sheet-sec">
+          <div class="sheet-sec-t">🚗 NPC 车流</div>
+          <div class="seg-row"><span class="seg-label">车量</span><div class="seg-pills" id="npcCountList"></div></div>
+          <div class="seg-row"><span class="seg-label">撞人</span><div class="seg-pills" id="npcRamList"></div></div>
+          <div class="cfg-msg" id="npcCfgMsg"></div>
+        </div>
+
+        <div class="sheet-sec">
           <div class="sheet-sec-t">💾 本地存档（浏览器）</div>
           <div id="saveStats">正在读取存档…</div>
           <div class="save-actions">
@@ -990,6 +1002,7 @@
         <div class="row" id="themeList"></div>
       </section>
       <section class="sheet-pane" data-pane="car">
+        <div id="carIntro" class="car-intro"></div>
         <div class="row" id="carList"></div>
       </section>
       <section class="sheet-pane" data-pane="diff">
@@ -999,6 +1012,25 @@
       <section class="sheet-pane" data-pane="track">
         <div class="row" id="trackList"></div>
         <div class="pick-tip">赛道决定弯道、坡度与涉水路段分布；与场景、赛车、难度相互独立。</div>
+      </section>
+      <section class="sheet-pane" data-pane="music">
+        <div class="sheet-sec">
+          <div class="sheet-sec-t">🎵 音乐设置</div>
+          <div class="seg-row"><span class="seg-label">音源</span><div class="seg-pills" id="bgmSourceList"></div></div>
+          <div class="seg-row" id="bgmSynthRow"><span class="seg-label">BGM</span><div class="seg-pills" id="bgmList"></div></div>
+          <div class="seg-row" id="onlinePoolRow" style="display:none"><span class="seg-label">歌单</span><div class="seg-pills" id="onlinePoolList"></div></div>
+          <div id="onlineBgmBar" style="display:none"><span class="dot-live" id="onlineBgmDot"></span><span id="onlineBgmTitle">准备加载在线音乐</span><button id="onlinePrevBtn" title="上一首">⏮</button><button id="onlineNextBtn" title="下一首">⏭</button><a id="onlineBgmLink" href="#" target="_blank" rel="noopener">来源↗</a></div>
+          <div id="onlineTrackBar" style="display:none"><select id="onlineTrackSel" aria-label="点选当前歌单歌曲"></select></div>
+          <div id="localBgmBar" style="display:none">
+            <div class="lb-row"><select id="localTrackSel"></select><button id="localDelBtn" title="从曲库删除当前歌曲">🗑 删除</button></div>
+          </div>
+          <div class="seg-row"><span class="seg-label">曲库</span><div class="seg-pills" style="flex:1">
+            <button class="tool-btn" id="importAudioBtn" style="flex:1">📂 导入本地音乐（MP3 / WAV / FLAC）</button>
+            <input type="file" id="audioFileInput" accept="audio/*" multiple style="display:none">
+          </div></div>
+          <div class="vol-row"><span class="seg-label">音效</span><input type="range" id="sfxVolRange" min="0" max="100" value="85"><span class="vol-val" id="sfxVolVal">85%</span></div>
+          <div class="cfg-msg" id="musicMsg"></div>
+        </div>
       </section>
     </div>
   </div>
@@ -2268,16 +2300,35 @@ const ART_SRC = {
   road: {}
 };
 const ART_IMG = { sprites: {}, backgrounds: {}, road: {} };
+/* 内嵌高清素材延后分批异步解码：先让程序化绘制立刻渲染首屏、菜单可交互，
+   再利用空闲时间逐张解码（每张之间让出主线程），避免一次性解码 19 张 WebP
+   阻塞主线程，导致 GitHub Pages 首次加载停在「半加载首页」。 */
 (function preloadArtImages() {
+  const queue = [];
   for (const group of ['sprites', 'backgrounds', 'road']) {
     for (const key of Object.keys(ART_SRC[group] || {})) {
       const src = ART_SRC[group][key];
-      if (!src) continue;
-      const im = new Image();
-      im.onload = () => { ART_IMG[group][key] = im; };
-      im.src = src;
+      if (src) queue.push({ group, key, src });
     }
   }
+  const idle = fn => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 1200 });
+    else setTimeout(fn, 0);
+  };
+  const loadOne = () => {
+    const item = queue.shift();
+    if (!item) return;
+    const im = new Image();
+    im.onload = () => {
+      const put = () => { ART_IMG[item.group][item.key] = im; };
+      if (typeof im.decode === 'function') im.decode().then(put, put);
+      else put();
+    };
+    im.src = item.src;
+    if (queue.length) idle(loadOne);
+  };
+  /* 首屏绘制与交互就绪后再逐张解码，避免与首帧抢主线程 */
+  setTimeout(() => idle(loadOne), 260);
 })();
 
 /* 雪松：覆雪版松树，供紫禁城冬季等主题使用 */
@@ -2349,16 +2400,26 @@ function getSpriteTex(type, facing) {
    5. 车辆
    ========================================================================= */
 const CARS = [
-  { brand: '奇瑞',   name: '奇瑞QQ冰淇淋', color: '#a7f3d0', topSpeed: 198, accel: 1.32, handle: 1.36, style: 5,  stripe: '#ffffff', desc: '微型纯电 · 穿缝灵活', scale: 0.85, aspect: 0.75 },
-  { brand: '保时捷', name: '保时捷 911',   color: '#facc15', topSpeed: 308, accel: 1.12, handle: 1.26, style: 6,  stripe: '#1f2937', desc: '后置引擎 · 弯道利器', scale: 1.01, aspect: 0.58 },
-  { brand: '小米',   name: '小米 SU7',     color: '#38bdf8', topSpeed: 286, accel: 1.25, handle: 1.15, style: 7,  stripe: '#ffffff', desc: '智能轿跑 · 澎湃提速', scale: 1.00, aspect: 0.59 },
-  { brand: '吉利',   name: '吉利星越L',    color: '#64748b', topSpeed: 238, accel: 0.98, handle: 0.98, style: 8,  stripe: '#e2e8f0', desc: '宽体 SUV · 稳健厚重', scale: 1.06, aspect: 0.74 },
-  { brand: '吉利',   name: '吉利星瑞',     color: '#2dd4bf', topSpeed: 254, accel: 1.08, handle: 1.15, style: 9,  stripe: '#0f172a', desc: '运动家轿 · 均衡好开', scale: 0.99, aspect: 0.63 },
-  { brand: '比亚迪', name: '比亚迪 汉EV',  color: '#dc2626', topSpeed: 262, accel: 1.17, handle: 1.07, style: 11, stripe: '#f8fafc', desc: '龙颜旗舰 · 电驱豪华', scale: 1.01, aspect: 0.62 },
-  { brand: '五菱',   name: '宏光MINIEV',   color: '#f9a8d4', topSpeed: 184, accel: 1.36, handle: 1.42, style: 10, stripe: '#ffffff', desc: '口袋神车 · 极致灵活', scale: 0.82, aspect: 0.76 },
-  { brand: '特斯拉', name: '特斯拉 Model 3', color: '#e5e7eb', topSpeed: 272, accel: 1.23, handle: 1.20, style: 12, stripe: '#334155', desc: '极简流线 · 电驱响应', scale: 0.98, aspect: 0.60 },
-  { brand: '雨星定制', name: '雨星·星轨',  color: '#6d28d9', topSpeed: 300, accel: 0.98, handle: 1.03, style: 4,  stripe: '#67e8f9', desc: '王雨星签名款', scale: 1.03, aspect: 0.60 },
-  { brand: 'T.xiao签名', name: 'T.xiao 签名款', color: '#f97316', topSpeed: 304, accel: 1.24, handle: 1.28, style: 13, stripe: '#fde047', desc: 'T.xiao 签名限定 · 极速操控全能', scale: 1.02, aspect: 0.59 }
+  { brand: '奇瑞',   name: '奇瑞QQ冰淇淋', color: '#a7f3d0', topSpeed: 198, accel: 1.32, handle: 1.36, style: 5,  stripe: '#ffffff', desc: '微型纯电 · 穿缝灵活', scale: 0.85, aspect: 0.75,
+    role: '微型灵巧', intro: '车身最短小、转向最灵敏的入门纯电小车；极速不高，但穿缝、点按换道和窄路躲避都非常顺手，容错率高。', advice: '适合：弯道型 / 泡水型 · 贴边穿缝、避开大车，用灵活性弥补极速。' },
+  { brand: '保时捷', name: '保时捷 911',   color: '#facc15', topSpeed: 308, accel: 1.12, handle: 1.26, style: 6,  stripe: '#1f2937', desc: '后置引擎 · 弯道利器', scale: 1.01, aspect: 0.58,
+    role: '极速弯道利器', intro: '全场极速最高的燃油跑车（308 km/h），后置引擎带来凌厉的弯道表现；直线尾速凶猛，但出弯提速略慢于电车。', advice: '适合：山路型 / 弯道型 · 在长直道与下坡段释放尾速，出弯前提前回正方向。' },
+  { brand: '小米',   name: '小米 SU7',     color: '#38bdf8', topSpeed: 286, accel: 1.25, handle: 1.15, style: 7,  stripe: '#ffffff', desc: '智能轿跑 · 澎湃提速', scale: 1.00, aspect: 0.59,
+    role: '智能电驱轿跑', intro: '加速灵敏的电驱轿跑，起步与中段再提速响应快；操控指数中上，适合直道提速型打法，入弯需提前收油。', advice: '适合：经典综合 / 泡水型 · 利用加速优势，出弯或出水后迅速回到极速。' },
+  { brand: '吉利',   name: '吉利星越L',    color: '#64748b', topSpeed: 238, accel: 0.98, handle: 0.98, style: 8,  stripe: '#e2e8f0', desc: '宽体 SUV · 稳健厚重', scale: 1.06, aspect: 0.74,
+    role: '宽体稳健', intro: '宽体 SUV，车身最宽、重心感厚重；极速与转向偏稳健，车缝通过性略紧，适合喜欢稳定走线的玩家。', advice: '适合：经典综合 · 保持中间车道、提前变道，避免在密集车流里强行穿缝。' },
+  { brand: '吉利',   name: '吉利星瑞',     color: '#2dd4bf', topSpeed: 254, accel: 1.08, handle: 1.15, style: 9,  stripe: '#0f172a', desc: '运动家轿 · 均衡好开', scale: 0.99, aspect: 0.63,
+    role: '均衡运动家轿', intro: '各项数据均衡的运动轿车，极速、加速与操控都在中上水平，没有明显短板，是适应各种赛道的稳健选择。', advice: '适合：所有赛道 · 熟悉赛道后的均衡之选，漂移与尾流都能稳定发挥。' },
+  { brand: '比亚迪', name: '比亚迪 汉EV',  color: '#dc2626', topSpeed: 262, accel: 1.17, handle: 1.07, style: 11, stripe: '#f8fafc', desc: '龙颜旗舰 · 电驱豪华', scale: 1.01, aspect: 0.62,
+    role: '电驱旗舰', intro: '加速迅猛的电驱旗舰，起步与中段再加速很强；转向略偏沉，连续弯道需要稳定的走线与提前减速习惯。', advice: '适合：弯道型 / 经典综合 · 直道多用氮气，弯前提前收油稳住车身。' },
+  { brand: '五菱',   name: '宏光MINIEV',   color: '#f9a8d4', topSpeed: 184, accel: 1.36, handle: 1.42, style: 10, stripe: '#ffffff', desc: '口袋神车 · 极致灵活', scale: 0.82, aspect: 0.76,
+    role: '口袋灵活王', intro: '全场最轻巧的车身与最快的转向响应（操控 1.42），极速最低但电门提速轻快；在密集车流和连续弯里非常灵活。', advice: '适合：弯道型 / 泡水型 · 轻点换道找空档超车，不要和大马力车硬拼直道。' },
+  { brand: '特斯拉', name: '特斯拉 Model 3', color: '#e5e7eb', topSpeed: 272, accel: 1.23, handle: 1.20, style: 12, stripe: '#334155', desc: '极简流线 · 电驱响应', scale: 0.98, aspect: 0.62,
+    role: '极简电驱', intro: '线性的电门响应带来顺畅的加速体验，极速 272 km/h，操控 1.20；整体均衡偏运动，容易上手。', advice: '适合：经典综合 / 弯道型 · 善用自动油门与尾流维持高速节奏。' },
+  { brand: '雨星定制', name: '雨星·星轨',  color: '#6d28d9', topSpeed: 300, accel: 0.98, handle: 1.03, style: 4,  stripe: '#67e8f9', desc: '王雨星签名款', scale: 1.03, aspect: 0.60,
+    role: '王雨星签名款', intro: '紫电涂装的签名限定款，极速高达 300 km/h；加速与操控偏平顺，需要依靠氮气、尾流弹射与走线才能完全发挥。', advice: '适合：山路型 / 弯道型 · 先蓄尾流再喷射，在直道末端拉出最高尾速。' },
+  { brand: 'T.xiao签名', name: 'T.xiao 签名款', color: '#f97316', topSpeed: 304, accel: 1.24, handle: 1.28, style: 13, stripe: '#fde047', desc: 'T.xiao 签名限定 · 极速操控全能', scale: 1.02, aspect: 0.59,
+    role: '签名限定全能', intro: 'T.xiao 签名限定款：极速 304 km/h 全场第一，加速 1.24、操控 1.28 同样顶尖；直道、弯道与涉水路段都能轻松应对。', advice: '适合：所有赛道 · 全速推进即可，配合氮气几乎无明显短板。' }
 ];
 
 const DIFFICULTIES = [
@@ -3107,6 +3168,20 @@ let trafficSeed = 0, trafficNextZ = 0, trafficIdx = 0, trafficPrevLane = 1, pick
 let vibrateEnabled = storeGet('racing_vibrate') !== '0';
 let radarEnabled = storeGet('racing_radar') !== '0';
 let rivalsEnabled = storeGet('racing_rivals') === '1';
+/* NPC 车流密度档位（gap 间距倍率，越小车越多）与主动变道撞人概率 */
+let npcDensityIdx = parseInt(storeGet('racing_npc_density'), 10);
+if (isNaN(npcDensityIdx) || npcDensityIdx < 0 || npcDensityIdx > 4) npcDensityIdx = 2;
+let npcRamIdx = parseInt(storeGet('racing_npc_ram'), 10);
+if (isNaN(npcRamIdx) || npcRamIdx < 0 || npcRamIdx > 4) npcRamIdx = 2;
+/* 车量档位：gap 间距倍率（越小车越多）；撞人档位：主动变道撞人概率 */
+const NPC_DENSITY_OPTS = [
+  { label: '稀疏', gapMul: 1.85 }, { label: '较少', gapMul: 1.38 },
+  { label: '标准', gapMul: 1.00 }, { label: '较多', gapMul: 0.74 }, { label: '密集', gapMul: 0.55 }
+];
+const NPC_RAM_OPTS = [
+  { label: '0%', p: 0 }, { label: '10%', p: 0.10 },
+  { label: '20%', p: 0.20 }, { label: '35%', p: 0.35 }, { label: '50%', p: 0.50 }
+];
 let localTracks = [];
 let packBannerCd = 0;
 let lastRuntimeErrAt = 0, runtimeErrCount = 0;
@@ -4601,7 +4676,7 @@ function spawnNPCAt(z, laneOff) {
     speed: spd, baseSpeed: spd, npcName: pickNPCName(),
     hit: false, hitTimer: 0, nearDone: false, prevDz: undefined,
     laneTimer: rnd(1.2, 3.5), tilt: 0, braking: false, aiSkill: rnd(0.75, 1.25),
-    ramRoll: Math.random() < 0.20
+    ramRoll: Math.random() < NPC_RAM_OPTS[npcRamIdx].p
   };
   applyNPCProfile(e, spd);
   entities.push(e);
@@ -4617,7 +4692,7 @@ function resetNPC(e, z) {
   e.npcName = pickNPCName(e.npcName);
   e.hit = false; e.hitTimer = 0; e.nearDone = false; e.prevDz = undefined;
   e.laneTimer = rnd(1.2, 3.5); e.tilt = 0; e.braking = false; e.aiSkill = rnd(0.75, 1.25);
-  e.ramRoll = Math.random() < 0.20;
+  e.ramRoll = Math.random() < NPC_RAM_OPTS[npcRamIdx].p;
   applyNPCProfile(e, spd);
 }
 
@@ -4934,7 +5009,7 @@ function spawnStreamNPC(distZ, laneI) {
 
 function spawnTrafficAhead() {
   let guard = 0;
-  while (trafficNextZ - raceDist < TRAFFIC_AHEAD && guard++ < 12) {
+  while (trafficNextZ - raceDist < TRAFFIC_AHEAD && guard++ < 20) {
     const i = trafficIdx;
     const n = trafficSeed + i * 23.17;
     const progress = trafficProgressAt(trafficNextZ);
@@ -4949,9 +5024,9 @@ function spawnTrafficAhead() {
     const other = li === 1 ? (hash(n + 2.1) > 0.5 ? 0 : 2) : (hash(n + 2.1) > 0.5 ? 1 : 2 - li);
     spawnStreamNPC(trafficNextZ, li);
     if (pair) spawnStreamNPC(trafficNextZ + SEG_LEN * 2.5, other);
-    const diffMul = currentDiffIndex === 0 ? 1.10 : currentDiffIndex === 2 ? 0.90 : 1;
+    const diffMul = (currentDiffIndex === 0 ? 1.10 : currentDiffIndex === 2 ? 0.90 : 1) * NPC_DENSITY_OPTS[npcDensityIdx].gapMul;
     const gap = i < 3
-      ? [24, 28, 27][i]
+      ? [24, 28, 27][i] * NPC_DENSITY_OPTS[npcDensityIdx].gapMul
       : (30 - progress * 8.5 + hash(n + 12.9) * 6 + (wave === 8 ? 14 : pair ? 4 : 0)) * diffMul;
     trafficNextZ += SEG_LEN * gap;
     trafficPrevLane = li;
@@ -8250,7 +8325,7 @@ const ONLINE_LIBRARY = {
     track163('3474746153', 'Lean · OneRepublic')
   ] },
   liangbo: { name: '梁博 · 热门5首', tracks: [
-    track163('2127920019', '出现又离开 · 梁博'),
+    track163('3343481163', '安然无恙 (Live) · 梁博'),
     track163('511124094', '男孩（Cover 梁博）· 隔壁老樊'),
     track163('3361257209', '日落大道 (Live) · 梁博'),
     track163('1493335032', '表态 (Live 翻自 梁博) · 张会长/路痴i'),
@@ -8437,6 +8512,7 @@ function syncBgmSourceUI() {
   document.querySelectorAll('#bgmSourceList .seg-pill').forEach(p => {
     p.classList.toggle('sel', p.dataset.src === bgmSource);
   });
+  try { syncMiniNowSong(); } catch (e) {}
 }
 [
   { key: 'online', name: '🌐 在线音乐' }, { key: 'local', name: '💾 本地曲库' }, { key: 'synth', name: '🎹 内置合成' }
@@ -8562,17 +8638,32 @@ onlineAudio.addEventListener('ended', () => { if (bgmSource !== 'synth') switchO
 document.getElementById('onlineNextBtn').addEventListener('click', () => switchOnlineTrack(1, true));
 document.getElementById('onlinePrevBtn').addEventListener('click', () => switchOnlineTrack(-1, true));
 
+function syncMiniNowSong() {
+  const el = document.getElementById('miniNowSong');
+  if (!el) return;
+  if (bgmSource === 'synth') {
+    let nm = '霓虹 Synth';
+    try {
+      const o = (typeof BGM_OPTIONS !== 'undefined') && BGM_OPTIONS.find(x => x.key === bgmStyle);
+      if (o) nm = o.name;
+    } catch (e) {}
+    el.textContent = '♪ 内置合成配乐 · ' + nm;
+  } else {
+    el.textContent = (elOnlineTitle && elOnlineTitle.textContent) || '♪ 准备加载在线音乐';
+  }
+}
 function refreshOnlineBar(forceText) {
   if (!elOnlineTitle) return;
   const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.mix;
   const tr = currentOnlineTrack();
   if (!tr) {
-    const emptyMsg = forceText || (onlinePoolKey === '__local' ? '尚未导入音乐 · 点击「📂 导入本地音乐」' : '暂无可用曲目');
+    const emptyMsg = forceText || (onlinePoolKey === '__local' ? '尚未导入音乐 · 在「音乐设置」中导入' : '暂无可用曲目');
     elOnlineTitle.textContent = '♪ [' + pool.name + '] ' + emptyMsg;
     if (elOnlineLink) elOnlineLink.style.display = 'none';
     if (elOnlineDot) elOnlineDot.className = 'dot-live err';
     syncLocalSelectSelection();
     syncOnlineTrackSelect();
+    syncMiniNowSong();
     return;
   }
   let txt = forceText || (onlineFallbackActive ? '在线不可用 · 内置配乐播放中' :
@@ -8591,6 +8682,7 @@ function refreshOnlineBar(forceText) {
   syncLocalSelectSelection();
   syncOnlineTrackSelect();
   elOnlineDot.className = 'dot-live' + (onlineFallbackActive ? ' err' : onlineLoading ? ' loading' : '');
+  syncMiniNowSong();
 }
 
 function updateOnlineBgmFrame() {
@@ -8865,6 +8957,23 @@ rivOpts.forEach((o, idx) => {
   });
   box.appendChild(el);
 });
+function setNpcCfgMsg(text) { const el = document.getElementById('npcCfgMsg'); if (el) el.textContent = text || ''; }
+buildSimplePills('npcCountList', NPC_DENSITY_OPTS.map((o, i) => ({ v: i, label: o.label })),
+  o => o.v === npcDensityIdx, o => {
+    npcDensityIdx = o.v;
+    storeSet('racing_npc_density', String(npcDensityIdx));
+    selectOnePill('npcCountList', npcDensityIdx);
+    setNpcCfgMsg('赛道 NPC 车量：' + NPC_DENSITY_OPTS[npcDensityIdx].label + '（下一段车流起生效，与难度叠加）');
+    sfx('pickup');
+  });
+buildSimplePills('npcRamList', NPC_RAM_OPTS.map((o, i) => ({ v: i, label: o.label })),
+  o => o.v === npcRamIdx, o => {
+    npcRamIdx = o.v;
+    storeSet('racing_npc_ram', String(npcRamIdx));
+    selectOnePill('npcRamList', npcRamIdx);
+    setNpcCfgMsg('NPC 主动变道撞人概率：' + NPC_RAM_OPTS[npcRamIdx].label + '（新生成/复位的车辆生效）');
+    sfx('pickup');
+  });
 const assistItems = [
   { kind: 'radar', label: '领航雷达' }, { kind: 'vibrate', label: '震动反馈' }, { kind: 'fs', label: '📱 横屏全屏' }
 ];
@@ -9123,7 +9232,8 @@ const SHEET_META = {
   theme: { title: '选择场景', sub: '普通场景与联动主题任选，点选即生效' },
   track: { title: '选择赛道', sub: '经典综合 / 弯道型 / 山路型 / 泡水型，点选即生效' },
   car: { title: '选择赛车', sub: '条形依次：极速 / 加速 / 操控，点选即生效' },
-  diff: { title: '选择难度', sub: '难度决定车流密度与氮气消耗' }
+  diff: { title: '选择难度', sub: '难度决定车流密度与氮气消耗' },
+  music: { title: '音乐设置', sub: '音源 · 歌单 · 曲库 · 音效音量' }
 };
 let activeSheet = '';
 function menuSheetOpen() { return !!activeSheet; }
@@ -9140,6 +9250,7 @@ function openMenuSheet(name) {
   const body = sheetEl.querySelector('.sheet-body');
   if (body) body.scrollTop = 0;
   if (name === 'settings') { try { refreshSaveStatsUI(); } catch (e) {} }
+  if (name === 'car') { try { refreshCarIntroUI(); } catch (e) {} }
   sfx('pickup');
 }
 function closeMenuSheet() {
@@ -9176,6 +9287,8 @@ function refreshEntryCards() {
 (function initMenuSheet() {
   const sBtn = document.getElementById('menuSettingsBtn');
   if (sBtn) sBtn.addEventListener('click', () => { initAudio(); openMenuSheet('settings'); });
+  const mBtn = document.getElementById('musicSettingsBtn');
+  if (mBtn) mBtn.addEventListener('click', () => { initAudio(); openMenuSheet('music'); });
   const cBtn = document.getElementById('sheetClose');
   if (cBtn) cBtn.addEventListener('click', closeMenuSheet);
   if (sheetEl) sheetEl.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-sheet-close]')) closeMenuSheet(); });
@@ -9186,12 +9299,16 @@ function refreshEntryCards() {
    ========================================================================= */
 const MOTO_BIKES = [
   { name: '雨星·星轨R', brand: '雨星签名', desc: '紫电涂装 · 王雨星御用重机', topSpeed: 292, accel: 1.38, handle: 1.42, scale: 1.0,
+    role: '王雨星御用重机', intro: '紫电涂装的签名重机，极速 292 km/h，加速 1.38、操控 1.42 均为重机顶尖；翘头冲刺时还可撞飞小型路障。', advice: '适合：弯道型 / 泡水型 · 翘头冲刺（W/↑）时留意前方大车。',
     color: '#7c3aed', accent: '#22d3ee', suit: '#6d28d9', suitDark: '#2e1065', helmet: '#7c3aed' },
   { name: '赤焰火羽', brand: '赛道猛兽', desc: '高转咆哮 · 直线尾速凶悍', topSpeed: 302, accel: 1.32, handle: 1.32, scale: 1.02,
+    role: '高转直线猛兽', intro: '赤焰重机极速 302 km/h，为摩托全系最高；高转发力让直道尾速极其凶悍，转向表现中规中矩。', advice: '适合：经典综合 / 泡水型 · 在长直道用翘头冲刺拉开距离。',
     color: '#ef4444', accent: '#fbbf24', suit: '#b91c1c', suitDark: '#450a0a', helmet: '#dc2626' },
   { name: '极光电掣', brand: '纯电超跑', desc: '电门瞬时响应 · 弯道灵巧', topSpeed: 276, accel: 1.48, handle: 1.45, scale: 0.96,
+    role: '纯电瞬发', intro: '电门瞬时响应的纯电重机，加速 1.48、操控 1.45 全系最强；极速略低，但起步与出弯总能快人一步。', advice: '适合：弯道型 / 山路型 · 频繁收放油门，用加速优势连续出弯。',
     color: '#06b6d4', accent: '#e0f2fe', suit: '#0e7490', suitDark: '#083344', helmet: '#0891b2' },
   { name: '暗夜幽灵', brand: '碳纤定制', desc: '黑金低趴 · 攻防均衡稳定', topSpeed: 286, accel: 1.36, handle: 1.38, scale: 1.0,
+    role: '碳纤均衡', intro: '碳纤定制重机，极速 286 km/h，加速与操控均衡偏上；低趴车身稳定，适合长途高速巡航。', advice: '适合：经典综合 / 泡水型 · 稳定发挥，配合尾流弹射超车。',
     color: '#334155', accent: '#facc15', suit: '#1e293b', suitDark: '#0f172a', helmet: '#1e293b' }
 ];
 let currentBikeIndex = parseInt(storeGet('racing_bike_idx') || '0', 10) || 0;
@@ -9555,6 +9672,26 @@ if (trackListEl) {
   });
 }
 
+function refreshCarIntroUI() {
+  const box = document.getElementById('carIntro');
+  if (!box) return;
+  const isMoto = gameMode === 'moto';
+  const v = isMoto ? (MOTO_BIKES[currentBikeIndex] || MOTO_BIKES[0]) : (CARS[currentCarIndex] || CARS[0]);
+  if (!v) return;
+  box.innerHTML =
+    '<div class="ci-head"><span class="ci-tag">' + (v.role || '均衡性能') + '</span><b class="ci-name">' + v.name + '</b>' +
+    '<span class="ci-brand">' + (v.brand || '定制') + ' · ' + (isMoto ? '摩托' : '赛车') + '</span></div>' +
+    '<div class="ci-perf">' +
+      '<div class="ci-cell"><small>极速</small><b>' + v.topSpeed + '<em>km/h</em></b></div>' +
+      '<div class="ci-cell"><small>加速指数</small><b>' + Number(v.accel).toFixed(2) + '</b></div>' +
+      '<div class="ci-cell"><small>操控指数</small><b>' + Number(v.handle).toFixed(2) + '</b></div>' +
+      '<div class="ci-cell"><small>车身尺寸</small><b>' + Number(v.scale || 1).toFixed(2) + '<em>×</em></b></div>' +
+    '</div>' +
+    '<div class="ci-desc">' + (v.intro || v.desc || '') + '</div>' +
+    (v.advice ? '<div class="ci-tip">' + v.advice + '</div>' : '') +
+    '<div class="ci-note">加速 / 操控为相对指数（1.00 为基准，越高越强）；车身尺寸越大，车体越宽、碰撞判定越宽。</div>';
+}
+
 function renderCarCardsInternal() {
 CARS.forEach((car, i) => {
   const el = document.createElement('div');
@@ -9587,6 +9724,13 @@ CARS.forEach((car, i) => {
   desc.textContent = car.desc;
   el.appendChild(desc);
 
+  const perf = document.createElement('div');
+  perf.className = 'cperf';
+  perf.innerHTML = '<span><small>极速</small><b>' + car.topSpeed + '</b></span>' +
+    '<span><small>加速</small><b>' + Number(car.accel).toFixed(2) + '</b></span>' +
+    '<span><small>操控</small><b>' + Number(car.handle).toFixed(2) + '</b></span>';
+  el.appendChild(perf);
+
   const stats = document.createElement('div');
   stats.className = 'cstat';
   const mk = (v, max) => {
@@ -9604,6 +9748,7 @@ CARS.forEach((car, i) => {
     document.querySelectorAll('.car-card').forEach(c2 => c2.classList.remove('sel'));
     el.classList.add('sel');
     applyCarStats();
+    refreshCarIntroUI();
     updateMenuBest();
     if (activeSheet === 'car') closeMenuSheet();
   });
@@ -9643,6 +9788,13 @@ function renderBikeCardsInternal() {
     desc.textContent = bike.desc;
     el.appendChild(desc);
 
+    const perf = document.createElement('div');
+    perf.className = 'cperf';
+    perf.innerHTML = '<span><small>极速</small><b>' + bike.topSpeed + '</b></span>' +
+      '<span><small>加速</small><b>' + Number(bike.accel).toFixed(2) + '</b></span>' +
+      '<span><small>操控</small><b>' + Number(bike.handle).toFixed(2) + '</b></span>';
+    el.appendChild(perf);
+
     const stats = document.createElement('div');
     stats.className = 'cstat';
     const mk = (v, max) => {
@@ -9660,6 +9812,7 @@ function renderBikeCardsInternal() {
       document.querySelectorAll('.car-card').forEach(c2 => c2.classList.remove('sel'));
       el.classList.add('sel');
       applyCarStats();
+      refreshCarIntroUI();
       updateMenuBest();
       sfx('pickup');
       if (activeSheet === 'car') closeMenuSheet();
@@ -9677,6 +9830,7 @@ function renderVehicleCards() {
     if (titleEl) titleEl.textContent = '选择赛车';
     renderCarCardsInternal();
   }
+  refreshCarIntroUI();
 }
 const origMenuTipHTML = document.getElementById('menuTip').innerHTML;
 function syncMotoMenuText() {
@@ -9770,6 +9924,7 @@ BGM_OPTIONS.forEach(o => {
     bgmStyle = o.key;
     storeSet('racing_bgm', bgmStyle);
     document.querySelectorAll('#bgmList .seg-pill').forEach(p => p.classList.toggle('sel', p === el));
+    syncMiniNowSong();
     sfx('pickup');
   });
   document.getElementById('bgmList').appendChild(el);
@@ -10381,6 +10536,7 @@ function refreshSaveStatsUI() {
   });
   refreshSaveStatsUI();
 })();
+try { refreshCarIntroUI(); } catch (e) {}
 applyCarStats();
 buildTrack(currentThemeKey);
 elTheme.textContent = THEMES[currentThemeKey].name;
