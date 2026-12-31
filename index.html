@@ -465,6 +465,10 @@
   #localDelBtn{padding:5px 10px;border-radius:8px;background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.32);color:#fecaca;font-size:11px;cursor:pointer}
   .tool-btn{padding:6px 10px;border-radius:9px;font-size:11px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);color:#bae6fd;cursor:pointer}
   .tool-btn:active{transform:scale(.96)}
+  .save-actions{display:flex;gap:6px;margin-top:8px}
+  .save-actions .tool-btn{flex:1;white-space:nowrap;text-align:center}
+  #saveStats{font-size:11px;line-height:1.7;color:#a5c6e8}
+  #saveStats b{color:#fde68a}
   .cfg-msg{margin-top:6px;font-size:11px;color:#a5f3fc;min-height:14px;line-height:1.4}
   #errToast{display:none;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;max-width:88vw;padding:9px 14px;border-radius:11px;background:rgba(127,29,29,.94);border:1px solid #fca5a5;color:#fff;font-size:12px;box-shadow:0 8px 26px rgba(0,0,0,.45)}
   #onlineBgmBar{display:flex;align-items:center;gap:6px;margin-top:8px;padding:6px 8px;border-radius:10px;
@@ -475,6 +479,12 @@
   #onlineBgmTitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e0f2fe}
   #onlineBgmBar button{padding:3px 8px;border-radius:7px;font-size:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer}
   #onlineBgmBar a{font-size:10px;color:#67e8f9;text-decoration:none;white-space:nowrap;padding:2px 4px}
+  #onlinePoolRow{align-items:flex-start}
+  #onlinePoolRow .seg-label{margin-top:6px}
+  #onlinePoolList{flex-wrap:wrap;gap:6px}
+  #onlinePoolList .seg-pill{flex:1 1 calc(25% - 6px);min-width:76px;padding:6px 4px;font-size:11px;white-space:nowrap}
+  #onlineTrackBar{margin-top:6px;display:flex;gap:6px}
+  #onlineTrackSel{flex:1;min-width:0;padding:5px 8px;border-radius:8px;background:rgba(10,22,44,.85);border:1px solid rgba(148,163,184,.28);color:#e2e8f0;font-size:11px;outline:none}
   .wx-line{margin-left:6px;padding:2px 6px;border-radius:6px;background:rgba(103,232,249,.12);color:#67e8f9;font-size:10px;font-weight:700;white-space:nowrap}
   #nitroWrap.low i{background:linear-gradient(90deg,#f59e0b,#fbbf24)!important;opacity:.75}
   #nitroWrap.deny{box-shadow:0 0 10px rgba(251,191,36,.85);outline:1px solid rgba(251,191,36,.8)}
@@ -897,7 +907,9 @@
       </div>
       <div class="seg-row"><span class="seg-label">音源</span><div class="seg-pills" id="bgmSourceList"></div></div>
       <div class="seg-row" id="bgmSynthRow"><span class="seg-label">BGM</span><div class="seg-pills" id="bgmList"></div></div>
+      <div class="seg-row" id="onlinePoolRow" style="display:none"><span class="seg-label">歌单</span><div class="seg-pills" id="onlinePoolList"></div></div>
       <div id="onlineBgmBar" style="display:none"><span class="dot-live" id="onlineBgmDot"></span><span id="onlineBgmTitle">准备加载在线音乐</span><button id="onlinePrevBtn" title="上一首">⏮</button><button id="onlineNextBtn" title="下一首">⏭</button><a id="onlineBgmLink" href="#" target="_blank" rel="noopener">来源↗</a></div>
+      <div id="onlineTrackBar" style="display:none"><select id="onlineTrackSel" aria-label="点选当前歌单歌曲"></select></div>
       <div id="localBgmBar" style="display:none">
         <div class="lb-row"><select id="localTrackSel"></select><button id="localDelBtn" title="从曲库删除当前歌曲">🗑 删除</button></div>
       </div>
@@ -952,6 +964,19 @@
           <div class="seg-row"><span class="seg-label">对手</span><div class="seg-pills" id="rivalsList"></div></div>
           <div class="seg-row"><span class="seg-label">辅助</span><div class="seg-pills" id="assistList"></div></div>
           <div class="cfg-msg" id="cfgMsg"></div>
+        </div>
+
+        <div class="sheet-sec">
+          <div class="sheet-sec-t">💾 本地存档（浏览器）</div>
+          <div id="saveStats">正在读取存档…</div>
+          <div class="save-actions">
+            <button class="tool-btn" id="saveExportBtn" type="button">⬇ 导出存档</button>
+            <button class="tool-btn" id="saveImportBtn" type="button">⬆ 导入存档</button>
+            <button class="tool-btn" id="saveClearBtn" type="button">🗑 清空存档</button>
+          </div>
+          <input type="file" id="saveImportInput" accept="application/json,.json" style="display:none">
+          <div class="cfg-msg" id="saveMsg"></div>
+          <div class="tip-extra">场景、赛道、赛车、模式、难度、天气、歌单与音量、画质操控、最佳成绩和累计里程都会自动保存在本浏览器；清除浏览器数据或换浏览器会丢失，可先导出备份。</div>
         </div>
 
         <div class="sheet-sec">
@@ -3025,7 +3050,7 @@ let position = 0;
 let playerZ = 0;let raceDist = 0;
 let speed = 0;
 let playerX = 0;
-let currentThemeKey = 'rural';
+let currentThemeKey = storeGet('racing_theme') || 'rural';
 /* 赛道类型（与场景/主题独立）：经典综合 / 弯道型 / 山路型 / 泡水型 */
 const TRACK_TYPES = [
   { key: 'classic', name: '经典综合', icon: '🏁', tag: '均衡', desc: '直道、缓弯、丘陵与 S 弯均衡分布，最接近原版节奏', grad: 'linear-gradient(135deg,#334155,#64748b 55%,#22d3ee)' },
@@ -3036,7 +3061,8 @@ const TRACK_TYPES = [
 let currentTrackKey = storeGet('racing_track') || 'classic';
 if (!TRACK_TYPES.some(t => t.key === currentTrackKey)) currentTrackKey = 'classic';
 function currentTrackMeta() { return TRACK_TYPES.find(t => t.key === currentTrackKey) || TRACK_TYPES[0]; }
-let currentCarIndex = 0;
+let currentCarIndex = parseInt(storeGet('racing_car_idx') || '0', 10) || 0;
+if (currentCarIndex < 0 || currentCarIndex >= CARS.length) currentCarIndex = 0;
 let currentDiffIndex = parseInt(storeGet('racing_diff') || '1', 10);
 if (isNaN(currentDiffIndex) || currentDiffIndex < 0 || currentDiffIndex > 2) currentDiffIndex = 1;
 let nearMisses = 0;
@@ -3273,6 +3299,8 @@ Object.keys(THEMES).forEach(k => {
   t.sideNear = r.near || ['grassTuft', 'flowerBed', 'flower'];
   t.sideFar = r.far || [];
 });
+/* 读取本地存档里的主题选择；若键值无效（旧数据/手改）回落到乡村 */
+if (!THEMES[currentThemeKey]) currentThemeKey = 'rural';
 
 const GOURD_COLORS = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#14b8a6', '#3b82f6', '#a855f7'];
 const GOURD_NAMES = ['大娃·力大无穷', '二娃·千里眼顺风耳', '三娃·铜头铁臂', '四娃·烈火燎原', '五娃·惊涛水浪', '六娃·隐身遁形', '七娃·紫金宝葫芦'];
@@ -4659,7 +4687,7 @@ function createRival() {
   rivalEntity = {
     kind: 'npc', type: 'car', isRival: true, driverName: '王雨星', npcName: '王雨星', vehicleKind: 'car',
     dist: SEG_LEN * 3.5, z: (PLAYER_Z + SEG_LEN * 3.5) % trackLength,
-    offset: 0.34, targetOffset: 0.34, speed: maxSpeed * 0.30, baseSpeed: maxSpeed * 0.9,
+    offset: 0.34, targetOffset: 0.34, speed: maxSpeed * 0.30, baseSpeed: maxSpeed * 0.95,
     color: '#4f46e5', style: 4, stripe: '#fde047',
     width: 540, height: 336, colRadius: 0.28,
     hit: false, hitTimer: 0, nearDone: false, prevDz: undefined,
@@ -4701,15 +4729,15 @@ function updateRivalCar(e, dt, playerZ) {
   e.tilt = lerp(e.tilt, clamp(steerDiff * 0.20, -0.06, 0.06), Math.min(1, dt * 8));
 
   if (rivalFinishTime === null && e.dist < raceDistance) {
-    /* 有限度的橡皮筋与爆发氮气：有竞争力但绝不瞬移作弊 */
-    const baseRatio = [0.78, 0.88, 0.97][currentDiffIndex];
-    const catchUp = clamp((raceDist - e.dist) / (maxSpeed * 8), -0.10, 0.15);
+    /* 有限度的橡皮筋与爆发氮气：有竞争力但绝不瞬移作弊；雨星杯王雨星拥有部分速度加成 */
+    const baseRatio = [0.86, 0.95, 1.02][currentDiffIndex];
+    const catchUp = clamp((raceDist - e.dist) / (maxSpeed * 8), -0.08, 0.16);
     e.nextBoost -= dt;
-    if (e.nextBoost <= 0) { e.boostTimer = 1.5; e.nextBoost = rnd(5.5, 8.5); }
+    if (e.nextBoost <= 0) { e.boostTimer = 1.6; e.nextBoost = rnd(4.6, 7.2); }
     if (e.boostTimer > 0) e.boostTimer -= dt;
-    const curveDrag = Math.min(0.11, Math.abs(seg.curve) * 0.013);
-    let target = maxSpeed * (baseRatio + catchUp - curveDrag * (currentDiffIndex === 2 ? 0.5 : 1) + (e.boostTimer > 0 ? 0.10 : 0));
-    target = Math.min(maxSpeed * 1.10, target);
+    const curveDrag = Math.min(0.09, Math.abs(seg.curve) * 0.011);
+    let target = maxSpeed * (baseRatio + catchUp - curveDrag * (currentDiffIndex === 2 ? 0.5 : 1) + (e.boostTimer > 0 ? 0.12 : 0));
+    target = Math.min(maxSpeed * 1.12, target);
     e.braking = target < e.speed * 0.94;
     e.speed = lerp(e.speed, target, Math.min(1, dt * 1.45));
   } else {
@@ -8220,9 +8248,44 @@ const ONLINE_LIBRARY = {
     track163('1858866362', 'Believer · Imagine Dragons'),
     track163('5043882', 'Apologize · Timbaland'),
     track163('3474746153', 'Lean · OneRepublic')
+  ] },
+  liangbo: { name: '梁博 · 热门5首', tracks: [
+    track163('2127920019', '出现又离开 · 梁博'),
+    track163('511124094', '男孩（Cover 梁博）· 隔壁老樊'),
+    track163('3361257209', '日落大道 (Live) · 梁博'),
+    track163('1493335032', '表态 (Live 翻自 梁博) · 张会长/路痴i'),
+    track163('2743110644', '曾经是情侣 (Live 伴奏) · 梁博')
+  ] },
+  lijian: { name: '李健 · 热门5首', tracks: [
+    track163('1898637201', '传奇 (弹唱) · 李健'),
+    track163('1894550026', '风吹麦浪 · 张湘/李健'),
+    track163('1832737291', '贝加尔湖畔 · 迷嗓/李健'),
+    track163('1819956046', '异乡人 (Live) · 肖战'),
+    track163('510179324', '假如爱有天意（原唱：李健）· 黄昌奕')
+  ] },
+  sunyanzi: { name: '孙燕姿 · 热门5首', tracks: [
+    track163('1924666623', '遇见 (弹唱) · 船长/孙燕姿'),
+    track163('5269442', '天黑黑 · 郑秀文/孙燕姿'),
+    track163('399354379', '绿光 (Live) · 孙燕姿'),
+    track163('399354381', '我怀念的 (Live) · 孙燕姿'),
+    track163('399353370', '开始懂了 (Live) · 孙燕姿')
+  ] },
+  jay: { name: '周杰伦 · 热门5首', tracks: [
+    track163('3405047412', '晴天 (PopxTrap Beat 版) · NYONTHEBEAT'),
+    track163('2738471366', '七里香 (Live 翻唱) · 王小草'),
+    track163('2736327882', '告白气球 (Live 翻唱) · 孙焱彬'),
+    track163('1982406648', '稻香 (翻唱) · 燥夏'),
+    track163('259138', '青花瓷 · 刘芳')
+  ] },
+  xusong: { name: '许嵩 · 热门5首', tracks: [
+    track163('3465778644', '素颜（氛围版）· 氷天使'),
+    track163('3383194980', '有何不可（英文版 R&B）· 蓝杨槿'),
+    track163('1989946301', '断桥残雪 · 荷仙18'),
+    track163('2027174283', '庐州月 · 素燃'),
+    track163('2618582046', '清明雨上 · 糖葫芦')
   ] }
 };
-/* 合并所有曲目为一个 30+ 首的大曲库，随机播放、播完自动切下一曲 */
+/* 合并所有曲目为一个 50+ 首的大曲库，随机播放、播完自动切下一曲 */
 ONLINE_LIBRARY.mix = {
   name: '随机金曲库',
   tracks: [].concat(
@@ -8230,7 +8293,12 @@ ONLINE_LIBRARY.mix = {
     ONLINE_LIBRARY.palace.tracks,
     ONLINE_LIBRARY.radish.tracks,
     ONLINE_LIBRARY.gourd.tracks,
-    ONLINE_LIBRARY.sheep.tracks
+    ONLINE_LIBRARY.sheep.tracks,
+    ONLINE_LIBRARY.liangbo.tracks,
+    ONLINE_LIBRARY.lijian.tracks,
+    ONLINE_LIBRARY.sunyanzi.tracks,
+    ONLINE_LIBRARY.jay.tracks,
+    ONLINE_LIBRARY.xusong.tracks
   )
 };
 
@@ -8266,8 +8334,89 @@ const elOnlineDot = document.getElementById('onlineBgmDot');
 const elOnlineLink = document.getElementById('onlineBgmLink');
 const bgmSynthRowEl = document.getElementById('bgmSynthRow');
 
+/* ===== 在线歌单点选：跟随主题 / 随机金曲 / 五位歌手热门 5 首 ===== */
+const ONLINE_POOL_OPTIONS = [
+  { key: '', name: '🎵 跟随主题' },
+  { key: 'mix', name: '随机金曲' },
+  { key: 'liangbo', name: '梁博' },
+  { key: 'lijian', name: '李健' },
+  { key: 'sunyanzi', name: '孙燕姿' },
+  { key: 'jay', name: '周杰伦' },
+  { key: 'xusong', name: '许嵩' }
+];
+const onlinePoolRowEl = document.getElementById('onlinePoolRow');
+const onlinePoolListEl = document.getElementById('onlinePoolList');
+const onlineTrackBarEl = document.getElementById('onlineTrackBar');
+const onlineTrackSelEl = document.getElementById('onlineTrackSel');
+let onlinePoolPick = storeGet('racing_bgm_pool') || '';
+if (onlinePoolPick && !ONLINE_LIBRARY[onlinePoolPick]) onlinePoolPick = '';
+let lastOnlineSelKey = '';
+function syncOnlinePoolUI() {
+  const on = bgmSource === 'online';
+  if (onlinePoolRowEl) onlinePoolRowEl.style.display = on ? '' : 'none';
+  if (onlineTrackBarEl) onlineTrackBarEl.style.display = on ? '' : 'none';
+  if (onlinePoolListEl) onlinePoolListEl.querySelectorAll('.seg-pill').forEach(p => p.classList.toggle('sel', p.dataset.pool === onlinePoolPick));
+}
+function syncOnlineTrackSelect() {
+  if (!onlineTrackSelEl || bgmSource !== 'online') return;
+  const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.mix;
+  if (!pool || !pool.tracks || !pool.tracks.length) return;
+  const n = pool.tracks.length;
+  const cur = isFinite(onlineTrackIdx) ? (((onlineTrackIdx % n) + n) % n) : 0;
+  const key = onlinePoolKey + '|' + n;
+  if (key !== lastOnlineSelKey) {
+    lastOnlineSelKey = key;
+    onlineTrackSelEl.innerHTML = '';
+    for (let i = 0; i < n; i++) {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = (i + 1) + '. ' + pool.tracks[i].title;
+      onlineTrackSelEl.appendChild(o);
+    }
+  }
+  if (onlineTrackSelEl.value !== String(cur)) onlineTrackSelEl.value = String(cur);
+}
+if (onlinePoolListEl) {
+  ONLINE_POOL_OPTIONS.forEach(o => {
+    const el = document.createElement('div');
+    el.className = 'seg-pill' + (onlinePoolPick === o.key ? ' sel' : '');
+    el.dataset.pool = o.key;
+    el.textContent = o.name;
+    el.addEventListener('click', () => {
+      onlinePoolPick = o.key;
+      storeSet('racing_bgm_pool', onlinePoolPick);
+      syncOnlinePoolUI();
+      onlineErrCount = 0; onlineFallbackActive = false;
+      const want = currentOnlinePoolKey();
+      if (bgmSource === 'online' && ONLINE_LIBRARY[want]) {
+        onlinePoolKey = want;
+        onlineTrackIdx = 0;
+        onlineSrcIdx = 0;
+        lastOnlineSelKey = '';
+        loadOnlineTrack(true);
+      }
+      sfx('pickup');
+    });
+    onlinePoolListEl.appendChild(el);
+  });
+}
+if (onlineTrackSelEl) {
+  onlineTrackSelEl.addEventListener('change', () => {
+    const pool = ONLINE_LIBRARY[onlinePoolKey] || ONLINE_LIBRARY.mix;
+    const i = parseInt(onlineTrackSelEl.value, 10);
+    if (!pool || !isFinite(i) || i < 0 || i >= pool.tracks.length) return;
+    onlineTrackIdx = i;
+    onlineErrCount = 0; onlineFallbackActive = false;
+    loadOnlineTrack(true);
+    sfx('pickup');
+  });
+}
+syncOnlinePoolUI();
+
 function currentOnlinePoolKey() {
   if (bgmSource === 'local') return '__local';
+  /* 手动点选了歌单则固定使用该歌单（不再随主题切换） */
+  if (onlinePoolPick && ONLINE_LIBRARY[onlinePoolPick]) return onlinePoolPick;
   /* 四大 IP 主题切换时，在线音源跟随切换为对应 OST 曲库 */
   const ip = currentIP();
   if (ip && ONLINE_LIBRARY[ip]) return ip;
@@ -8284,6 +8433,7 @@ function syncBgmSourceUI() {
   if (elOnlineBar) elOnlineBar.style.display = bgmSource !== 'synth' ? '' : 'none';
   const lb = document.getElementById('localBgmBar'); if (lb) lb.style.display = bgmSource === 'local' ? '' : 'none';
   renderLocalSelect();
+  syncOnlinePoolUI();
   document.querySelectorAll('#bgmSourceList .seg-pill').forEach(p => {
     p.classList.toggle('sel', p.dataset.src === bgmSource);
   });
@@ -8422,6 +8572,7 @@ function refreshOnlineBar(forceText) {
     if (elOnlineLink) elOnlineLink.style.display = 'none';
     if (elOnlineDot) elOnlineDot.className = 'dot-live err';
     syncLocalSelectSelection();
+    syncOnlineTrackSelect();
     return;
   }
   let txt = forceText || (onlineFallbackActive ? '在线不可用 · 内置配乐播放中' :
@@ -8438,6 +8589,7 @@ function refreshOnlineBar(forceText) {
     elOnlineLink.textContent = tr.tag.indexOf('incompetech') >= 0 ? 'CC BY↗' : '来源↗';
   }
   syncLocalSelectSelection();
+  syncOnlineTrackSelect();
   elOnlineDot.className = 'dot-live' + (onlineFallbackActive ? ' err' : onlineLoading ? ' loading' : '');
 }
 
@@ -8987,6 +9139,7 @@ function openMenuSheet(name) {
   sheetEl.setAttribute('aria-hidden', 'false');
   const body = sheetEl.querySelector('.sheet-body');
   if (body) body.scrollTop = 0;
+  if (name === 'settings') { try { refreshSaveStatsUI(); } catch (e) {} }
   sfx('pickup');
 }
 function closeMenuSheet() {
@@ -9333,6 +9486,7 @@ Object.keys(THEMES).filter(k => !THEMES[k].ip).forEach(key => {
   el.innerHTML = `<div class="emo">${t.emoji}</div><div class="tname">${t.name}</div>`;
   el.addEventListener('click', () => {
     currentThemeKey = key;
+    storeSet('racing_theme', currentThemeKey);
     document.querySelectorAll('.theme-card, .ip-tcard').forEach(c => c.classList.remove('sel'));
     el.classList.add('sel');
     elTheme.textContent = t.name;
@@ -9361,6 +9515,7 @@ IP_CARD_INFO.forEach(info => {
     '<div class="ip-title">' + info.title + '</div><div class="ip-desc">' + info.desc + '</div>';
   el.addEventListener('click', () => {
     currentThemeKey = info.key;
+    storeSet('racing_theme', currentThemeKey);
     document.querySelectorAll('.theme-card, .ip-tcard').forEach(c => c.classList.remove('sel'));
     el.classList.add('sel');
     elTheme.textContent = info.title;
@@ -9445,6 +9600,7 @@ CARS.forEach((car, i) => {
 
   el.addEventListener('click', () => {
     currentCarIndex = i;
+    storeSet('racing_car_idx', String(i));
     document.querySelectorAll('.car-card').forEach(c2 => c2.classList.remove('sel'));
     el.classList.add('sel');
     applyCarStats();
@@ -9798,7 +9954,25 @@ function endEndlessRun() {
   burst(width / 2, height * 0.6, 32, { speed: 280, life: 1.0, size: 5, color: '#67e8f9', type: 'spark', grav: 260 });
 }
 
+/* 累计战绩统计（保存在浏览器 localStorage，供“本地存档”展示与导出） */
+function recordRunStats() {
+  try {
+    const km = Math.max(0, raceDist / 50000);
+    const sc = Math.max(0, Math.round(score));
+    const runs = (parseInt(storeGet('racing_runs') || '0', 10) || 0) + 1;
+    const tkm = (parseFloat(storeGet('racing_total_km') || '0') || 0) + km;
+    const tscore = (parseInt(storeGet('racing_total_score') || '0', 10) || 0) + sc;
+    storeSet('racing_runs', String(runs));
+    storeSet('racing_total_km', tkm.toFixed(2));
+    storeSet('racing_total_score', String(tscore));
+    if (sc > (parseInt(storeGet('racing_best_score') || '0', 10) || 0)) storeSet('racing_best_score', String(sc));
+    const ts = Math.round(topSpeedReached || 0);
+    if (ts > (parseInt(storeGet('racing_top_speed') || '0', 10) || 0)) storeSet('racing_top_speed', String(ts));
+  } catch (e) {}
+}
+
 function showResult() {
+  recordRunStats();
   const pkR = packRankInfo();
   const pkResultRow = pkR.active ? '<div class="srow"><span>对手竞速名次</span><b class="gold">第' + pkR.rank + ' 名 / 共 ' + pkR.total + ' 名</b></div>' : '';
   if (yxResultAvatarEl) yxResultAvatarEl.style.display = 'none';
@@ -10115,6 +10289,98 @@ document.addEventListener('visibilitychange', () => {
 /* =========================================================================
    16. 启动
    ========================================================================= */
+/* ---- 本地存档：统计展示 / 导出 / 导入 / 清空（localStorage，键前缀 racing_） ---- */
+const SAVE_PREFIX = 'racing_';
+function collectLocalSave() {
+  const data = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf(SAVE_PREFIX) === 0) data[k] = localStorage.getItem(k);
+    }
+  } catch (e) {}
+  return data;
+}
+function setSaveMsg(text) {
+  const el = document.getElementById('saveMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  clearTimeout(setSaveMsg._t);
+  if (text) setSaveMsg._t = setTimeout(() => { el.textContent = ''; }, 5200);
+}
+function refreshSaveStatsUI() {
+  const el = document.getElementById('saveStats');
+  if (!el) return;
+  const runs = parseInt(storeGet('racing_runs') || '0', 10) || 0;
+  const tkm = parseFloat(storeGet('racing_total_km') || '0') || 0;
+  const bestScore = parseInt(storeGet('racing_best_score') || '0', 10) || 0;
+  const topSpeed = parseInt(storeGet('racing_top_speed') || '0', 10) || 0;
+  const yxWins = parseInt(storeGet('racing_yx_wins') || '0', 10) || 0;
+  let savedCar = '--';
+  try { const v = activeVehicle(); if (v) savedCar = v.name; } catch (e) {}
+  const savedTheme = (THEMES[currentThemeKey] && THEMES[currentThemeKey].name) || currentThemeKey;
+  const savedTrack = (currentTrackMeta() && currentTrackMeta().name) || '--';
+  const savedCount = Object.keys(collectLocalSave()).length;
+  el.innerHTML = '已游玩 <b>' + runs + '</b> 场 · 累计里程 <b>' + tkm.toFixed(2) + '</b> km · 最高单局得分 <b>' + bestScore + '</b> · 最高时速 <b>' + topSpeed + '</b> km/h' +
+    (yxWins ? ' · 雨星杯胜场 <b>' + yxWins + '</b>' : '') +
+    '<br>当前配置：' + savedTheme + ' · ' + savedTrack + ' · ' + savedCar +
+    '<br>已在本浏览器保存 <b>' + savedCount + '</b> 项数据（localStorage）';
+}
+(function initLocalSaveUI() {
+  const exBtn = document.getElementById('saveExportBtn');
+  const imBtn = document.getElementById('saveImportBtn');
+  const imInput = document.getElementById('saveImportInput');
+  const clBtn = document.getElementById('saveClearBtn');
+  if (exBtn) exBtn.addEventListener('click', () => {
+    const data = collectLocalSave();
+    const payload = { app: 'jisu-kuaibiao', version: 1, exportedAt: new Date().toISOString(), data: data };
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'racing-save-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) {} }, 600);
+      setSaveMsg('已导出存档（' + Object.keys(data).length + ' 项）');
+    } catch (e) { setSaveMsg('导出失败：' + e.message); }
+  });
+  if (imBtn && imInput) {
+    imBtn.addEventListener('click', () => { imInput.value = ''; imInput.click(); });
+    imInput.addEventListener('change', () => {
+      const file = imInput.files && imInput.files[0];
+      if (!file) return;
+      const fr = new FileReader();
+      fr.onload = () => {
+        try {
+          const parsed = JSON.parse(String(fr.result));
+          const data = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : null;
+          if (!data) { setSaveMsg('存档文件格式不正确'); return; }
+          let n = 0;
+          Object.keys(data).forEach(k => {
+            if (k.indexOf(SAVE_PREFIX) === 0 && typeof data[k] === 'string') { storeSet(k, data[k]); n++; }
+          });
+          setSaveMsg('已导入 ' + n + ' 项存档，即将刷新页面…');
+          setTimeout(() => { try { location.reload(); } catch (e) {} }, 700);
+        } catch (e) { setSaveMsg('读取存档失败：' + e.message); }
+      };
+      fr.readAsText(file);
+    });
+  }
+  if (clBtn) clBtn.addEventListener('click', () => {
+    if (!window.confirm('确定清空本浏览器里的游戏存档吗？\n将清除：设置、主题/赛车/赛道选择、歌曲歌单、所有成绩与累计数据。')) return;
+    try {
+      const ks = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf(SAVE_PREFIX) === 0) ks.push(k);
+      }
+      ks.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    } catch (e) {}
+    setSaveMsg('已清空存档，即将刷新页面…');
+    setTimeout(() => { try { location.reload(); } catch (e) {} }, 600);
+  });
+  refreshSaveStatsUI();
+})();
 applyCarStats();
 buildTrack(currentThemeKey);
 elTheme.textContent = THEMES[currentThemeKey].name;
