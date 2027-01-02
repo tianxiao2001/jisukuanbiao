@@ -448,9 +448,34 @@
   @media(max-width:700px){ #musicBtn{right:calc(108px + env(safe-area-inset-right));} }
   @media(max-height:560px){ #musicBtn{right:calc(106px + env(safe-area-inset-right));} }
 
-  #modeList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  #modeList .diff-card{min-width:0;width:auto;padding:9px 6px}
-  #modeList .ddesc{font-size:10px}
+  #modeList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  #modeList .mode-card{position:relative;min-width:0;width:auto;padding:12px 14px 11px;text-align:left;overflow:hidden;
+    border-radius:16px;border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(160deg,rgba(34,46,76,.68),rgba(14,20,38,.62));
+    box-shadow:0 8px 24px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+  #modeList .mode-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.34);
+    background:linear-gradient(160deg,rgba(44,60,98,.78),rgba(18,26,48,.68));box-shadow:0 14px 30px rgba(0,0,0,.34)}
+  #modeList .mode-card:active{transform:translateY(-1px) scale(.99)}
+  #modeList .mode-card .mc-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .22s;
+    background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--mc) 26%,transparent),transparent 62%)}
+  #modeList .mode-card .mc-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  #modeList .mode-card .mc-ico{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:21px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09);transition:background .2s,border-color .2s,transform .2s}
+  #modeList .mode-card .mc-tag{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:999px;
+    color:#06140c;background:var(--mc);opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s;white-space:nowrap}
+  #modeList .mode-card .dname{font-size:15px;font-weight:900;letter-spacing:1px;color:#f1f6ff;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+  #modeList .mode-card .ddesc{font-size:11px;color:#9fb6d4;margin-top:4px;line-height:1.4}
+  #modeList .mode-card.sel{border-color:var(--mc);
+    background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 18%,rgba(30,42,70,.8)),rgba(12,20,38,.82));
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--mc) 45%,transparent),0 10px 34px color-mix(in srgb,var(--mc) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.14)}
+  #modeList .mode-card.sel .mc-glow{opacity:1}
+  #modeList .mode-card.sel .mc-ico{background:color-mix(in srgb,var(--mc) 22%,rgba(255,255,255,.06));
+    border-color:color-mix(in srgb,var(--mc) 60%,transparent);transform:scale(1.04);
+    box-shadow:0 0 18px color-mix(in srgb,var(--mc) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+  #modeList .mode-card.sel .mc-tag{opacity:1;transform:scale(1)}
+  #modeList .mode-card.sel .dname{color:#fff}
   @media(max-width:700px){ #modeList{grid-template-columns:repeat(2,minmax(0,1fr))} }
   #motoWheelieBtn{display:none;position:fixed;right:22px;bottom:82px;z-index:40;width:76px;height:54px;border-radius:16px;
     border:2px solid rgba(253,224,71,.75);background:linear-gradient(145deg,rgba(124,58,237,.88),rgba(56,189,248,.82));color:#fff;
@@ -645,48 +670,61 @@
   #menu{gap:10px;padding:16px 20px 18px;justify-content:flex-start}
   .menu-head{width:min(1080px,100%);display:flex;align-items:center;gap:14px;margin-top:auto}
   .menu-brand{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-  #menu h1{margin-top:0;font-size:clamp(24px,3.6vw,42px);letter-spacing:5px;line-height:1.05}
-  #menu .sub{margin-top:0;font-size:11px;letter-spacing:5px;color:#8fb6e6}
-  #menuSettingsBtn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;flex:0 0 auto;
-    border:1px solid rgba(255,255,255,.18);background:rgba(16,24,44,.62);backdrop-filter:blur(8px);
-    color:#dbeafe;font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:inherit;
+  .menu-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  #menu h1{margin-top:0;font-size:clamp(24px,3.6vw,42px);letter-spacing:5px;line-height:1.05;
+    filter:drop-shadow(0 0 24px rgba(67,233,123,.45))}
+  #menu .sub{margin-top:0;font-size:11px;letter-spacing:5px;color:#a7caef;font-weight:700}
+  #menuSettingsBtn,#menuFullBtn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;flex:0 0 auto;
+    border:1px solid rgba(255,255,255,.2);background:rgba(16,24,44,.72);backdrop-filter:blur(8px);
+    color:#e6f1ff;font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:inherit;
+    box-shadow:0 6px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);
     transition:transform .15s,background .15s,border-color .15s;touch-action:manipulation}
-  #menuSettingsBtn .gear{font-size:15px;display:inline-block;transition:transform .3s}
-  #menuSettingsBtn:hover{background:rgba(40,58,92,.8);border-color:rgba(103,232,249,.5);transform:translateY(-1px)}
+  #menuSettingsBtn .gear,#menuFullBtn .fico{font-size:15px;display:inline-block;transition:transform .3s}
+  #menuSettingsBtn:hover,#menuFullBtn:hover{background:rgba(40,58,92,.85);border-color:rgba(103,232,249,.6);transform:translateY(-1px)}
   #menuSettingsBtn:hover .gear{transform:rotate(60deg)}
-  #menuSettingsBtn:active{transform:scale(.96)}
+  #menuFullBtn:hover .fico{transform:rotate(-12deg)}
+  #menuSettingsBtn:active,#menuFullBtn:active{transform:scale(.96)}
   .menu-main{width:min(1080px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:auto}
   .menu-main .section{width:100%}
-  #menu .section.mode-sec{padding:10px 14px 12px}
-  #menu .section.mode-sec h2{margin-bottom:8px}
+  #menu .section.mode-sec{padding:12px 16px 14px;border-radius:18px;
+    background:linear-gradient(165deg,rgba(20,32,58,.74),rgba(8,14,28,.58));
+    border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)}
+  #menu .section.mode-sec h2{margin-bottom:10px}
+  #menu .section.mode-sec h2 span{display:inline-flex;align-items:center;gap:8px;color:#e6f1ff;font-size:14px;font-weight:800;letter-spacing:3px}
+  #menu .section.mode-sec h2 span::before{content:'';width:4px;height:15px;border-radius:3px;
+    background:linear-gradient(180deg,#43e97b,#38f9d7);box-shadow:0 0 12px rgba(67,233,123,.6)}
   #menu .yuxing-profile{display:none}
   #menu[data-mode="yuxing"] .yuxing-profile,#menu[data-mode="moto"] .yuxing-profile{display:flex}
   .entry-row{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-  .entry-card{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border-radius:14px;text-align:left;
-    background:linear-gradient(165deg,rgba(22,32,54,.72),rgba(10,15,28,.58));border:1px solid rgba(255,255,255,.1);
-    color:#eaf2ff;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px rgba(0,0,0,.25);
-    transition:transform .15s,border-color .15s,background .15s;touch-action:manipulation}
-  .entry-card:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.45);background:linear-gradient(165deg,rgba(30,44,74,.8),rgba(12,18,34,.62))}
+  .entry-card{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 13px;border-radius:15px;text-align:left;
+    background:linear-gradient(165deg,rgba(26,38,64,.78),rgba(11,17,32,.64));border:1px solid rgba(255,255,255,.12);
+    color:#eaf2ff;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;touch-action:manipulation}
+  .entry-card:hover{transform:translateY(-3px);border-color:rgba(103,232,249,.55);
+    background:linear-gradient(165deg,rgba(34,50,84,.88),rgba(14,21,40,.7));box-shadow:0 12px 28px rgba(0,0,0,.34),0 0 18px rgba(103,232,249,.12)}
   .entry-card:active{transform:scale(.985)}
-  .entry-ico{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    font-size:21px;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .entry-ico{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:21px;background:linear-gradient(145deg,rgba(103,232,249,.18),rgba(56,189,248,.08));
+    border:1px solid rgba(103,232,249,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
   .entry-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-  .entry-txt small{font-size:10px;letter-spacing:2px;color:#8aa2c4;font-weight:700}
-  .entry-txt b{font-size:14px;font-weight:800;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .entry-txt em{font-style:normal;font-size:10px;color:#67e8f9;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .menu-music{width:100%;padding:7px 12px;border-radius:14px;text-align:left;
-    background:linear-gradient(165deg,rgba(20,31,54,.76),rgba(9,14,28,.62));
-    border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 22px rgba(0,0,0,.22);
+  .entry-txt small{font-size:10px;letter-spacing:2px;color:#8fa9cc;font-weight:700}
+  .entry-txt b{font-size:14px;font-weight:800;letter-spacing:.5px;color:#f2f7ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .entry-txt em{font-style:normal;font-size:10px;color:#67e8f9;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu-music{width:100%;padding:8px 13px;border-radius:14px;text-align:left;
+    background:linear-gradient(165deg,rgba(20,31,54,.8),rgba(9,14,28,.68));
+    border:1px solid rgba(255,255,255,.11);box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .menu-music .mm-mini{display:flex;align-items:center;gap:8px}
   .menu-music .mm-ico{font-size:14px;flex:0 0 auto}
   .menu-music .mm-mini-song{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#e0f2fe;letter-spacing:.3px}
-  .menu-music .mm-mini-btn{flex:0 0 auto;padding:4px 10px;border-radius:999px;font-size:11px;font-family:inherit;
-    color:#67e8f9;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.28);cursor:pointer;transition:background .15s;touch-action:manipulation}
-  .menu-music .mm-mini-btn:hover{background:rgba(103,232,249,.2)}
+  .menu-music .mm-mini-btn{flex:0 0 auto;padding:4px 11px;border-radius:999px;font-size:11px;font-family:inherit;
+    color:#67e8f9;background:rgba(103,232,249,.12);border:1px solid rgba(103,232,249,.3);cursor:pointer;transition:background .15s;touch-action:manipulation}
+  .menu-music .mm-mini-btn:hover{background:rgba(103,232,249,.24)}
   .menu-music .mm-mini-vol{margin-top:5px}
-  .menu-cta{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
-  #menu .menu-cta #startBtn{margin-top:0}
+  .menu-cta{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4px}
+  #menu .menu-cta #startBtn{margin-top:0;padding:17px 72px;font-size:20px;
+    box-shadow:0 10px 40px rgba(67,233,123,.5),0 0 0 4px rgba(67,233,123,.1),inset 0 1px 0 rgba(255,255,255,.35)}
+  #menu .menu-cta #startBtn:hover{box-shadow:0 16px 54px rgba(67,233,123,.65),0 0 0 5px rgba(67,233,123,.16),inset 0 1px 0 rgba(255,255,255,.4)}
   #menu .menu-cta #menuBest{margin-top:0;font-size:12px;text-align:center;line-height:1.6}
   #menu #keys{margin-bottom:0;font-size:11.5px;line-height:1.9}
   #sheet{position:fixed;inset:0;z-index:26;display:none}
@@ -750,7 +788,7 @@
     .sheet-head{padding:12px 12px 10px}
     .sheet-title b{font-size:15px}
     .sheet-close{width:38px;height:38px;flex-basis:38px;font-size:16px}
-    #menuSettingsBtn{padding:8px 12px;font-size:12px;letter-spacing:1px}
+    #menuSettingsBtn,#menuFullBtn{padding:8px 12px;font-size:12px;letter-spacing:1px}
     .menu-music{padding:8px 9px 6px;border-radius:12px}
     .menu-music .mm-hint{display:none}
   }
@@ -758,6 +796,9 @@
     #menu{padding:10px 8px 12px;gap:8px}
     #menu h1{font-size:26px;letter-spacing:4px}
     #menu .sub{font-size:10px;letter-spacing:3px}
+    .menu-head-actions{gap:5px}
+    #menuSettingsBtn,#menuFullBtn{padding:7px 10px;font-size:11px;letter-spacing:0;gap:4px}
+    #menuSettingsBtn span:last-child,#menuFullBtn span:last-child{display:none}
     .entry-card{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 8px 9px}
     .entry-ico{width:28px;height:28px;flex-basis:28px;font-size:15px;border-radius:8px}
     .entry-txt small{font-size:9px;letter-spacing:1px}
@@ -773,7 +814,11 @@
     .menu-main{gap:6px}
     #menu .section.mode-sec{padding:6px 10px 7px;border-radius:12px}
     #menu .section.mode-sec h2{margin-bottom:4px}
-    #modeList .diff-card{padding:5px 4px}
+    #modeList .mode-card{padding:6px 9px;border-radius:12px}
+    #modeList .mode-card .mc-head{margin-bottom:4px}
+    #modeList .mode-card .mc-ico{width:26px;height:26px;flex-basis:26px;font-size:15px;border-radius:8px}
+    #modeList .mode-card .mc-tag{padding:2px 6px;font-size:9px}
+    #modeList .mode-card .dname{font-size:12px}
     #modeList .ddesc{display:none}
     #menu[data-mode="yuxing"] .yuxing-profile,#menu[data-mode="moto"] .yuxing-profile{display:none}
     .entry-row{gap:8px}
@@ -882,7 +927,10 @@
       <h1>极速狂飙</h1>
       <div class="sub">ARCADE RACING</div>
     </div>
-    <button id="menuSettingsBtn" type="button" aria-label="打开设置"><span class="gear">⚙</span><span>设置</span></button>
+    <div class="menu-head-actions">
+      <button id="menuFullBtn" type="button" aria-label="切换横屏全屏"><span class="fico">📱</span><span>横屏</span></button>
+      <button id="menuSettingsBtn" type="button" aria-label="打开设置"><span class="gear">⚙</span><span>设置</span></button>
+    </div>
   </div>
 
   <div class="menu-main">
@@ -8994,13 +9042,30 @@ function refreshAssistPills() {
   });
 }
 refreshAssistPills();
-async function enterLandscapeFull() {
+function showFullTip(text) {
+  try {
+    const el = document.getElementById('combo');
+    if (!el) return;
+    const prev = el.style.cssText;
+    el.style.zIndex = '30';
+    el.style.fontSize = 'clamp(14px,2.8vw,20px)';
+    el.style.fontStyle = 'normal';
+    el.style.color = '#a5f3fc';
+    el.style.textShadow = '0 0 18px rgba(56,189,248,.7),0 2px 0 rgba(8,30,50,.5)';
+    showBanner(text, 2200);
+    clearTimeout(showFullTip._t);
+    showFullTip._t = setTimeout(() => { el.style.cssText = prev; }, 2500);
+  } catch (e) {}
+}
+async function enterLandscapeFull(silent) {
   try {
     if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
     if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
     setCfgMsg('已进入横屏全屏模式，沉浸驾驶更爽快');
+    if (!silent) showFullTip('📱 横屏全屏已开启');
   } catch (e) {
     setCfgMsg('当前浏览器不支持自动锁横屏，请直接旋转手机横过来游玩');
+    if (!silent) showFullTip('请手动把手机横过来游玩');
   }
 }
 
@@ -9287,12 +9352,38 @@ function refreshEntryCards() {
 (function initMenuSheet() {
   const sBtn = document.getElementById('menuSettingsBtn');
   if (sBtn) sBtn.addEventListener('click', () => { initAudio(); openMenuSheet('settings'); });
+  const fBtn = document.getElementById('menuFullBtn');
+  if (fBtn) fBtn.addEventListener('click', async () => {
+    initAudio();
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        showFullTip('已退出全屏');
+      } else {
+        await enterLandscapeFull();
+      }
+    } catch (e) { showFullTip('请手动把手机横过来游玩'); }
+  });
   const mBtn = document.getElementById('musicSettingsBtn');
   if (mBtn) mBtn.addEventListener('click', () => { initAudio(); openMenuSheet('music'); });
   const cBtn = document.getElementById('sheetClose');
   if (cBtn) cBtn.addEventListener('click', closeMenuSheet);
   if (sheetEl) sheetEl.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('[data-sheet-close]')) closeMenuSheet(); });
   document.querySelectorAll('.entry-card[data-sheet]').forEach(b => b.addEventListener('click', () => { initAudio(); openMenuSheet(b.dataset.sheet); }));
+})();
+/* 手机/触屏模式：首次用户手势自动进入横屏全屏（浏览器要求全屏与锁方向必须由用户手势触发，
+   无法在页面加载时自动执行）。仅自动触发一次，用户手动退出全屏后不再强制弹回。 */
+(function initAutoLandscape() {
+  if (!isTouch) return;
+  let done = false;
+  const auto = e => {
+    if (done) return;
+    done = true;
+    if (e.target && e.target.closest && e.target.closest('#menuFullBtn')) return;
+    if (document.fullscreenElement) return;
+    enterLandscapeFull(true);
+  };
+  document.addEventListener('pointerdown', auto, { once: true, capture: true, passive: true });
 })();
 /* =========================================================================
    摩托车模式：王雨星专属重机建模、女骑手动态细节与翘头系统
@@ -9858,10 +9949,10 @@ DIFFICULTIES.forEach((d, i) => {
 });
 
 const GAME_MODES = [
-  { key: 'grandprix', name: '经典大奖赛', desc: '计时冲线 · 刷出最快纪录' },
-  { key: 'yuxing', name: '雨星杯对决', desc: '同场竞速 · 挑战王雨星' },
-  { key: 'endless', name: '无限模式', desc: '不计时间 · 挑战最远里程' },
-  { key: 'moto', name: '🏍 雨星摩托', desc: '王雨星亲骑 · 压弯与翘头' }
+  { key: 'grandprix', name: '经典大奖赛', desc: '计时冲线 · 刷出最快纪录', icon: '🏁', accent: '#43e97b' },
+  { key: 'yuxing', name: '雨星杯对决', desc: '同场竞速 · 挑战王雨星', icon: '⚔️', accent: '#fbbf24' },
+  { key: 'endless', name: '无限模式', desc: '不计时间 · 挑战最远里程', icon: '♾️', accent: '#38bdf8' },
+  { key: 'moto', name: '雨星摩托', desc: '王雨星亲骑 · 压弯与翘头', icon: '🏍️', accent: '#f472b6' }
 ];
 function updateYxWinsUI() {
   const wins = parseInt(storeGet('racing_yx_wins') || '0', 10) || 0;
@@ -9886,7 +9977,8 @@ GAME_MODES.forEach(m => {
   const el = document.createElement('div');
   el.className = 'diff-card mode-card' + (m.key === gameMode ? ' sel' : '');
   el.dataset.mode = m.key;
-  el.innerHTML = `<div class="dname">${m.name}</div><div class="ddesc">${m.desc}</div>`;
+  el.style.setProperty('--mc', m.accent);
+  el.innerHTML = `<div class="mc-glow"></div><div class="mc-head"><span class="mc-ico">${m.icon}</span><span class="mc-tag">已选</span></div><div class="dname">${m.name}</div><div class="ddesc">${m.desc}</div>`;
   el.addEventListener('click', () => {
     gameMode = m.key;
     storeSet('racing_mode', gameMode);
